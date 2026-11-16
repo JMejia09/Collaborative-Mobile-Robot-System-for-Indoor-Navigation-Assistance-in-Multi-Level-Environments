@@ -4,7 +4,7 @@ Objetivo: que los jurados vean funcionar el sistema con los dos vehículos, en u
 
 | | |
 |---|---|
-| Fecha | Por acordar. A 3 de noviembre los jurados no han respondido |
+| Fecha | Jueves 19 de noviembre de 2026 |
 | Ensayo | Miércoles 4 de noviembre, sin esperar la fecha de la sesión (sección 3). Si la sesión cae después, ese día se repite el calentamiento |
 | Sitio | Edificio Catalayud, pisos 3 y 4: deepy en el 3 y racey en el 4 |
 | Horario | Sin clases en esos pisos. Las pruebas de campo del 16 y el 23 de octubre empezaron después de las 17:00 |

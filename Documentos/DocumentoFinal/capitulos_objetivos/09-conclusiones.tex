@@ -6,11 +6,13 @@
 %  Corrección del 12 de noviembre: la primera parte de cada conclusión va hacia su
 %  objetivo, con lo que el objetivo pide como sujeto, y lo que sigue dice qué se
 %  concluye. La interfaz se nombra con la sigla HRI. Los objetivos no se tocan.
+%  Corrección del 13 de noviembre: cada conclusión empieza por lo que se entregó, con
+%  el verbo de su objetivo (se modeló, se desarrolló, se programó, se evaluó).
 % =====================================================================
 \chapter*{Conclusiones}
 \addcontentsline{toc}{chapter}{CONCLUSIONES}
 
-La arquitectura funcional del sistema colaborativo quedó modelada con treinta y seis
+Se modeló la arquitectura funcional del sistema colaborativo con treinta y seis
 requerimientos, escenarios de operación en dos pisos de los edificios Gregorio y
 Catalayud, una asignación de tareas por piso y una comunicación entre agentes que
 pasa por un coordinador. Con ella se comprobó que el cambio de piso puede resolverse
@@ -20,9 +22,10 @@ un solo agente admisible por piso, la asignación resulta trivial; la dificultad
 aporte del trabajo están en coordinar dos agendas que dependen una de otra durante el
 relevo.
 
-La plataforma robótica móvil, desarrollada con dos AWS DeepRacer en lugar de los
-DonkeyCar previstos, mostró que un vehículo comercial de bajo costo puede servir como
-agente de guiado en interiores, siempre que el sitio de operación se elija como parte
+Se desarrolló una plataforma robótica móvil con dos AWS DeepRacer, en lugar de los
+DonkeyCar previstos, que integra la locomoción, el sensado, el procesamiento y la
+comunicación de cada agente. La plataforma mostró que un vehículo comercial de bajo
+costo puede servir como agente de guiado en interiores, siempre que el sitio de operación se elija como parte
 del diseño. Con el mismo estimador, su odometría cumplió el criterio de la prueba en
 el edificio Catalayud y registró como máximo el 73~\% del avance real en el edificio
 Gregorio. Sus límites están en la tracción, que no responde por debajo de 0,40~m/s y
@@ -31,17 +34,17 @@ la tarjeta de cómputo, que no alcanza para coordinar a los dos agentes, de modo
 coordinación debe ejecutarse fuera de ellos. Las baterías, además, limitan la
 duración de cada sesión.
 
-La interfaz web (HRI), basada en la selección de origen y destino, mostró que para
-operar el sistema basta una página web servida en la red local, sin instalar nada y
-sin salida a internet: desde un teléfono se pidió, se siguió y se confirmó cada misión
-con los agentes físicos. Mostró también que el relevo de un usuario necesita funciones
+Se programó una interfaz web (HRI), basada en la selección de origen y destino y
+servida en la red local, con la que desde un teléfono se pidió, se siguió y se confirmó
+cada misión con los agentes físicos, sin instalar nada y sin salida a internet. Su
+uso mostró que para operar el sistema basta una página web, y que el relevo de un usuario necesita funciones
 que el relevo de un objeto no requiere: la confirmación del cambio de piso, sin la
 cual una misión podría darse por completada con el usuario en el piso equivocado, y la
 cancelación, que devolvió al agente a su escalera en las seis misiones canceladas.
 Esas dos funciones no estaban en el anteproyecto y surgieron al usar el sistema, por
 lo que los requisitos de una interfaz de este tipo no pueden cerrarse de antemano.
 
-El desempeño del sistema se evaluó en un entorno interior controlado con las cuatro
+Se evaluó el desempeño del sistema en un entorno interior controlado con las cuatro
 métricas que fija el objetivo: tiempo de respuesta, tiempo de asignación, tasa de
 éxito y continuidad del servicio, medidas con un protocolo definido antes de
 instrumentar el sistema. Con esa evaluación se puede afirmar, con 95~\% de confianza,

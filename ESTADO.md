@@ -7,10 +7,10 @@ recorrido semana a semana en [`CRONOLOGIA.md`](Documentos/DocumentoFinal/CRONOLO
 
 | | |
 |---|---|
-| **Semana en curso** | S31 (9 al 15 de noviembre de 2026): elaboración del documento final |
-| **Fecha de corte** | 2026-11-12 (jueves). Correcciones del director al documento, registradas en [`CORRECCIONES_2026-11-11.md`](Documentos/DocumentoFinal/CORRECCIONES_2026-11-11.md) y aplicadas en [`main_definitivo.pdf`](Documentos/DocumentoFinal/main_definitivo.pdf), antes `main_objetivos.pdf` (65 hojas, 51 numeradas): estado del arte comparado trabajo por trabajo, capítulo de discusión, conclusiones orientadas a cada objetivo, trabajos futuros desde la literatura, red sin direcciones MAC y con el portátil y el teléfono en 5 GHz. Fusionado el pull request 8 de Jonny, con su dedicatoria. Corte anterior, 2026-11-09: propuesta del documento por objetivos enviada al director. |
+| **Semana en curso** | S32 (16 al 22 de noviembre de 2026): demostración del sistema a los jurados, el jueves 19 de noviembre, y semana de correcciones del documento final |
+| **Fecha de corte** | 2026-11-15 (domingo), cierre de S31. Correcciones del director del 13 de noviembre aplicadas en [`main_definitivo.pdf`](Documentos/DocumentoFinal/main_definitivo.pdf) (65 hojas, 51 numeradas): cada conclusión empieza por lo que se entregó en su objetivo, y la hoja de autoridades sigue la lista oficial de la Universidad, con el Vicerrector Académico General y la secretaria de la facultad. Registro de todas las correcciones en [`CORRECCIONES_2026-11-11.md`](Documentos/DocumentoFinal/CORRECCIONES_2026-11-11.md). Corte anterior, 2026-11-12: correcciones del director del 11 y el 12 de noviembre y fusión del pull request 8 de Jonny. |
 | **Último entregable formal** | Semana 29 ([`Entregable_semana_29.tex`](Documentos/Entregables/Entregable_semana_29.tex) y su versión [`.md`](Documentos/Entregables/Entregable_semana_29.md)) |
-| **Documento final** | Compila en el portátil, sin errores ([`DocumentoFinal/`](Documentos/DocumentoFinal/)): la versión definitiva es [`main_definitivo.pdf`](Documentos/DocumentoFinal/main_definitivo.pdf), con 51 páginas numeradas y 65 hojas, las dos dedicatorias y las correcciones del director del 11 y el 12 de noviembre. La versión que se le entregó para revisión está en el commit `8fa9f2a`; `main.pdf`, `main_60.pdf`, `main_propuesta.pdf` y `main_integrada.pdf` son versiones anteriores o alternativas. La revisión de referencias y redacción del 4 de noviembre está en [`REVISION_2026-11-04.md`](Documentos/DocumentoFinal/REVISION_2026-11-04.md). |
+| **Documento final** | Compila en el portátil, sin errores ([`DocumentoFinal/`](Documentos/DocumentoFinal/)): la versión definitiva es [`main_definitivo.pdf`](Documentos/DocumentoFinal/main_definitivo.pdf), con 51 páginas numeradas y 65 hojas, las dos dedicatorias y las correcciones del director del 11, el 12 y el 13 de noviembre. La versión que se le entregó para revisión está en el commit `8fa9f2a`; `main.pdf`, `main_60.pdf`, `main_propuesta.pdf` y `main_integrada.pdf` son versiones anteriores o alternativas. La revisión de referencias y redacción del 4 de noviembre está en [`REVISION_2026-11-04.md`](Documentos/DocumentoFinal/REVISION_2026-11-04.md). |
 
 ## Objetivos específicos
 
@@ -30,9 +30,10 @@ Matriz completa en [`REQUISITOS.md`](Documentos/REQUISITOS.md): los 36 requisito
 
 ## Pendiente
 
-1. Documento final: faltan la dedicatoria de Jonny, en `capitulos/01-dedicatoria-agradecimientos.tex`, y el nombre del Vicerrector Académico General, que la plantilla incluye. La versión definitiva es `main_definitivo` (antes `main_objetivos`; 65 hojas, 51 numeradas), con las correcciones del director del 11 de noviembre.
-2. Presustentación (2 a 6 de noviembre, fuera del cronograma; día sin confirmar): la propuesta de presentación está en [`Presustentacion.pptx`](Documentos/Presentacion/Presustentacion.pptx), con la plantilla de la presentación del anteproyecto: 39 diapositivas y notas del orador que suman 17 min 20 s. Se arma con `python3 herramientas/presentacion_sustentacion.py` y falta la revisión de los autores. La tarjeta de acceso del jurado, con los códigos QR de la red y de la página, se genera ese día con `python3 herramientas/tarjeta_jurado.py`, con el portátil ya en la red `DEEPRACER` (pide la clave al ejecutarse).
-3. Registro de misión: la etapa de cancelación sale como `8` y no como `CANCELANDO`.
-4. Imagen `coordinador_jazzy` del portátil: reconstruirla con el agente nuevo.
-5. Siete archivos de código copiados en los vehículos citan en comentarios la ruta vieja de planes ya
+1. Demostración a los jurados, jueves 19 de noviembre, en los pisos 3 y 4 del edificio Catalayud, con el guion de [`GUION_SESION_JURADOS.md`](Documentos/GUION_SESION_JURADOS.md), que se revisa antes de la sesión.
+2. Documento final: confirmar el título de la secretaria de la facultad y la grafía de los nombres en la hoja de autoridades, que se copiaron de la lista oficial, y atender las correcciones que lleguen en la semana.
+3. Presentación de la sustentación (primera semana de diciembre): `Presentacion_proyecto_definitivo.pptx`, 43 diapositivas y notas del orador de 19 min 34 s; falta la revisión de los autores. Queda fuera del repositorio porque pesa 116 MB, más de lo que admite GitHub.
+4. Registro de misión: la etapa de cancelación sale como `8` y no como `CANCELANDO`.
+5. Imagen `coordinador_jazzy` del portátil: reconstruirla con el agente nuevo.
+6. Siete archivos de código copiados en los vehículos citan en comentarios la ruta vieja de planes ya
    movidos a `historial/`; se actualizan en los dos vehículos la próxima vez que estén encendidos.
