@@ -8,10 +8,37 @@
 La campaña en simulación, con treinta misiones, da la evidencia estadística sobre la tasa de éxito, y la de los agentes físicos, con diez misiones sorteadas en los pisos 3 y 4 del edificio Catalayud, muestra que el sistema completo se puede llevar a un edificio real, donde intervienen los sensores, la red inalámbrica y la tracción de los agentes. En las dos campañas, todos los fallos ocurrieron en la navegación de un agente, sobre todo en la precisión de su llegada, y ninguno en la asignación ni en el relevo.
 
 % ---------------------------------------------------------------------
+\section{Criterios del protocolo}
+\label{sec:res-criterios}
+
+Las dos campañas se midieron con el protocolo que fija la sección~\ref{sec:protocolo},
+escrito antes de instrumentar el sistema. La Tabla~\ref{tab:criterios} reúne los
+criterios con los que se lee todo este capítulo, y la Tabla~\ref{tab:metricas} da la
+definición operativa de cada métrica.
+
+\begin{table}[H]
+  \centering\footnotesize\setstretch{1.0}
+  \caption{Criterios del protocolo con los que se evaluó cada campaña.}
+  \label{tab:criterios}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+    \toprule
+    \textbf{Criterio} & \textbf{Campaña en simulación} & \textbf{Campaña con los agentes físicos} \\ \midrule
+    Escenario & Pisos 2 y 3 del edificio Gregorio & Pisos 3 y 4 del edificio Catalayud \\ \addlinespace
+    Misiones y sorteo & Treinta, en dos grupos de quince, con y sin relevo; semillas 20260822 y 20260904 & Diez, cinco de subida y cinco de bajada; semilla 20261013 \\ \addlinespace
+    Misión exitosa & Pose final a 0,25~m o menos del destino, etapa completada sin pasar por fallida y, entre pisos, con relevo & El mismo criterio, con una tolerancia de 0,5~m por la banda muerta de la tracción \\ \addlinespace
+    Verificación de la llegada & Odometría del agente, no el resultado que devuelve Nav2 & Pose que publica el agente, 1,5~s después de que Nav2 da la meta por alcanzada \\ \addlinespace
+    Avance de la odometría & No aplica, puesto que el mundo y el mapa salen del mismo modelo & Error del 10~\% o menos frente a la medida con flexómetro \\ \addlinespace
+    Descarte & Solo por una causa ajena al sistema de la lista cerrada; la campaña no es válida si los descartes superan el 20~\% & El mismo criterio \\ \addlinespace
+    Condición de validez & Factor de tiempo real de 0,99 o más en cada misión & Los agentes no se reubican entre misiones \\ \bottomrule
+  \end{tabular}
+  \ustafuente
+\end{table}
+
+% ---------------------------------------------------------------------
 \section{Evaluación en simulación}
 \label{sec:res-sim}
 
-En la campaña se ejecutaron treinta misiones sorteadas en los pisos 2 y 3 del edificio Gregorio (anexo A, video 6): quince con origen y destino en el mismo piso, sin relevo, y quince entre pisos, con un relevo. La campaña es válida, sin ningún descarte, frente a un máximo admitido del 20~\%. La tabla~\ref{tab:exito} da la tasa de cada grupo con su intervalo de confianza de Wilson al 95~\% \autocite{wilson1927probable}.
+En la campaña se ejecutaron treinta misiones sorteadas en los pisos 2 y 3 del edificio Gregorio (anexo A, video 6): quince con origen y destino en el mismo piso, sin relevo, y quince entre pisos, con un relevo. La campaña es válida, sin ningún descarte, frente a un máximo admitido del 20~\%. La Tabla~\ref{tab:exito} da la tasa de cada grupo con su intervalo de confianza de Wilson al 95~\% \autocite{wilson1927probable}.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -25,17 +52,19 @@ En la campaña se ejecutaron treinta misiones sorteadas en los pisos 2 y 3 del e
     Mismo piso, sin relevo & 15 & 12 & 80,0 \% & 54,8 -- 93,0 \% \\
     Entre pisos, con relevo & 15 & 14 & 93,3 \% & 70,2 -- 98,8 \% \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 Estos datos permiten afirmar que la tasa de éxito supera el 70~\%, sin llegar a sostener que sea del 86,7~\%. Con treinta misiones el intervalo mide 24 puntos porcentuales de ancho, un límite que solo se reduce con más muestra. Los intervalos de los dos grupos se solapan, así que la comparación entre ellos no sostiene ninguna conclusión, aunque el estimador puntual de las misiones con relevo haya salido mayor que el de las de un solo piso.
 
-Las cuatro misiones fallidas quedaron a 0,295, 0,284, 0,311 y 0,347~m del destino, frente a una tolerancia de 0,25~m, y las cuatro se quedaron cortas. Son, por lo tanto, fallos de precisión en la aproximación final, mientras que en las treinta misiones el coordinador asignó el agente, ejecutó el relevo cuando correspondía y llevó la misión hasta su cierre. El error de llegada del conjunto (figura~\ref{fig:llegada-sim}) tiene una mediana de 0,106~m y va de 0,019 a 0,347~m.
+Las cuatro misiones fallidas quedaron a 0,295~m, 0,284~m, 0,311~m y 0,347~m del destino, frente a una tolerancia de 0,25~m, y las cuatro se quedaron cortas. Son, por lo tanto, fallos de precisión en la aproximación final, mientras que en las treinta misiones el coordinador asignó el agente, ejecutó el relevo cuando correspondía y llevó la misión hasta su cierre. El error de llegada del conjunto (Figura~\ref{fig:llegada-sim}) tiene una mediana de 0,106~m y va de 0,019~m a 0,347~m.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{imagenes/llegada_simulacion.png}\hspace*{0.57cm}
   \caption{Error de llegada de las treinta misiones en simulación, por grupo, con la tolerancia de 0,25~m (línea discontinua), las cuatro misiones fuera de ella (en naranja) y la mediana de cada fila (marca vertical).}
   \label{fig:llegada-sim}
+  \ustafuente
 \end{figure}
 
 El tiempo de respuesta se presenta por escalones, sin media ni desviación, debido a que sus valores son múltiplos exactos de 100~ms, el paso con que avanza el reloj de la simulación: 0,1~s en diez misiones, 0,2~s en quince, 0,3~s en cuatro y 0,4~s en una. La cota, en cambio, sí se sostiene: el agente arranca en menos de medio segundo. El tiempo de asignación quedó por debajo de 100~ms en las treinta misiones, y en un banco de pruebas con el reloj del sistema tuvo una mediana entre 154 y 175~\textmu s y un máximo de 306~\textmu s.
@@ -44,7 +73,7 @@ El tiempo de respuesta se presenta por escalones, sin media ni desviación, debi
 \section{Evaluación de la navegación con los agentes físicos}
 \label{sec:res-hw}
 
-La tabla~\ref{tab:odometria} reúne lo que midió la odometría en cada entorno, como fracción del avance real medido con flexómetro, frente al criterio de la prueba, un error de 10~\% o menos.
+La Tabla~\ref{tab:odometria} reúne lo que midió la odometría en cada entorno, como fracción del avance real medido con flexómetro, frente al criterio de la prueba, un error de 10~\% o menos.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -62,11 +91,12 @@ La tabla~\ref{tab:odometria} reúne lo que midió la odometría en cada entorno,
     Catalayud, piso 4, con la unidad inercial & 8,08 m & 101,9 \% & cumple \\
     Catalayud, piso 4, con la unidad inercial & 2,82 m & 104,9 \% & cumple \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 El estimador es el mismo en todas las filas: lo que cambió fue el entorno. En un pasillo con hornacinas, casilleros y quiebres, la odometría queda dentro del $\pm$5~\% sin cambiar un parámetro. Las dos últimas filas ya incluyen la unidad inercial; el segundo de esos tramos mide 2,82~m, por debajo de los 5~m que pide el criterio, y se incluye como dato de la misma cadena.
 
-La prueba de navegación de un agente pide un recorrido de punto a punto con Nav2 y la llegada verificada con flexómetro, a 0,5~m o menos del destino. En la primera sesión en el piso 4 del edificio Catalayud, las dos llegadas medidas quedaron a 0,57 y 0,62~m, cortas, debido a que Nav2 daba entonces la meta por alcanzada a 1,0~m. Con la unidad inercial integrada y ese margen en 0,5~m, uno de los agentes recorrió en ese piso tres tramos encadenados, sin que nadie lo tocara entre uno y otro, y después regresó a la salida (tabla~\ref{tab:g3} y figura~\ref{fig:cadena}). Las llegadas medidas quedaron dentro de la tolerancia y la prueba se superó; al terminar cada tramo, la localización quedó a 0,10~m o menos de la medida en el sentido del avance y a 5~cm o menos de lado. La llegada al Salón 403 se estimó con el error de los otros dos tramos. El otro agente recorrió el piso 3 del edificio Catalayud en cinco tramos encadenados, con dos medias vueltas entre ellos, y los cinco terminaron con éxito y sin recuperaciones. Al forzar a la localización a recalcular su pose al final de cada tramo, esta se desplazó entre 0,61 y 0,86~m, debido a que la pose que publica al detenerse el agente va atrasada.
+La prueba de navegación de un agente pide un recorrido de punto a punto con Nav2 y la llegada verificada con flexómetro, a 0,5~m o menos del destino. En la primera sesión en el piso 4 del edificio Catalayud, las dos llegadas medidas quedaron a 0,57~m y 0,62~m, cortas, debido a que Nav2 daba entonces la meta por alcanzada a 1,0~m. Con la unidad inercial integrada y ese margen en 0,5~m, uno de los agentes recorrió en ese piso tres tramos encadenados, sin que nadie lo tocara entre uno y otro, y después regresó a la salida (Tabla~\ref{tab:g3} y Figura~\ref{fig:cadena}). Las llegadas medidas quedaron dentro de la tolerancia y la prueba se superó; al terminar cada tramo, la localización quedó a 0,10~m o menos de la medida en el sentido del avance y a 5~cm o menos de lado. La llegada al Salón 403 se estimó con el error de los otros dos tramos. El otro agente recorrió el piso 3 del edificio Catalayud en cinco tramos encadenados, con dos medias vueltas entre ellos, y los cinco terminaron con éxito y sin recuperaciones. Al forzar a la localización a recalcular su pose al final de cada tramo, esta se desplazó entre 0,61~m y 0,86~m, debido a que la pose que publica al detenerse el agente va atrasada.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -80,6 +110,7 @@ La prueba de navegación de un agente pide un recorrido de punto a punto con Nav
     3 & Salón 401 & 5,2 s & 0 & 0,06 m & flexómetro \\
     Regreso & Salida & 62,8 s & 6 & 0,34 m & flexómetro \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 \begin{figure}[H]
@@ -87,19 +118,20 @@ La prueba de navegación de un agente pide un recorrido de punto a punto con Nav
   \includegraphics[width=\textwidth]{imagenes/cadena_piso4.png}
   \caption{Cadena de tres tramos en el piso 4 del edificio Catalayud y regreso a la salida: recorrido según la localización, llegadas medidas con flexómetro y llegada estimada al Salón 403.}
   \label{fig:cadena}
+  \ustafuente
 \end{figure}
 
 % ---------------------------------------------------------------------
 \section{Evaluación del sistema completo con los agentes físicos}
 \label{sec:res-completo}
 
-El sistema completo funcionó con los dos agentes físicos en los pisos 3 y 4 del edificio Catalayud (anexo A, video 7). Cada misión se pidió desde la interfaz web en un teléfono, y desde la misma interfaz se validó el cambio de piso en cada relevo. Los agentes no se reubicaron entre misiones, y cuando el destino quedaba detrás del agente, el coordinador pidió la media vuelta en varios tiempos. La llegada se verificó con la localización de cada agente, que la prueba de navegación ya había comprobado con medidas directas (tabla~\ref{tab:g3}).
+El sistema completo funcionó con los dos agentes físicos en los pisos 3 y 4 del edificio Catalayud (anexo A, video 7). Cada misión se pidió desde la interfaz web en un teléfono, y desde la misma interfaz se validó el cambio de piso en cada relevo. Los agentes no se reubicaron entre misiones, y cuando el destino quedaba detrás del agente, el coordinador pidió la media vuelta en varios tiempos. La llegada se verificó con la localización de cada agente, que la prueba de navegación ya había comprobado con medidas directas (Tabla~\ref{tab:g3}).
 
-La primera prueba fue una misión del Salón 302 al Salón 402, que se completó en 132,5~s, con un relevo y con la llegada a 0,444~m del destino; entre la llegada del primer agente a la escalera y el arranque del segundo pasaron 61,1~s. Esa sesión sirvió de ensayo del montaje y sus misiones no forman parte de la campaña: de las doce grabadas, siete se completaron y cinco terminaron fallidas; en cuatro, el coordinador rechazó una llegada con el agente a entre 0,51 y 0,78~m del punto, y en la otra Nav2 abortó la navegación.
+La primera prueba fue una misión del Salón 302 al Salón 402, que se completó en 132,5~s, con un relevo y con la llegada a 0,444~m del destino; entre la llegada del primer agente a la escalera y el arranque del segundo pasaron 61,1~s. Esa sesión sirvió de ensayo del montaje y sus misiones no forman parte de la campaña: de las doce grabadas, siete se completaron y cinco terminaron fallidas; en cuatro, el coordinador rechazó una llegada con el agente a entre 0,51~m y 0,78~m del punto, y en la otra Nav2 abortó la navegación.
 
 \subsection{La campaña con las misiones sorteadas}
 
-De las diez misiones sorteadas, las nueve que llegaron a ejecutarse se completaron, todas con relevo (tabla~\ref{tab:campana-vehiculos}). Con nueve éxitos en nueve misiones, el intervalo de Wilson al 95~\% va del 70,1~\% al 100~\%, lo que permite afirmar que la tasa de éxito con los agentes físicos supera el 70~\%, la misma cota de la campaña en simulación, aunque con una tolerancia de llegada de 0,5~m en lugar de 0,25~m. Con la expresión de la norma ASTM F3244-21, nueve repeticiones sin fallo demuestran una fiabilidad mínima de 0,81 con un 85~\% de confianza.
+De las diez misiones sorteadas, las nueve que llegaron a ejecutarse se completaron, todas con relevo (Tabla~\ref{tab:campana-vehiculos}). Con nueve éxitos en nueve misiones, el intervalo de Wilson al 95~\% va del 70,1~\% al 100~\%, lo que permite afirmar que la tasa de éxito con los agentes físicos supera el 70~\%, la misma cota de la campaña en simulación, aunque con una tolerancia de llegada de 0,5~m en lugar de 0,25~m. Con la expresión de la norma ASTM F3244-21, nueve repeticiones sin fallo demuestran una fiabilidad mínima de 0,81 con un 85~\% de confianza.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -119,28 +151,30 @@ De las diez misiones sorteadas, las nueve que llegaron a ejecutarse se completar
     9 & Salón 303 & Salón 402 & 92,6 s & 0,63 s & 0,299 m \\ \midrule
     \multicolumn{3}{@{}l}{Mediana} & 87,6 s & 0,87 s & 0,234 m \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
-La mediana del error de llegada fue de 0,234~m, con valores de 0,143 a 0,435~m, y la del tiempo total, de 87,6~s, entre 52,3 y 105,4~s. En cuanto al tiempo de respuesta, su mediana fue de 0,87~s y quedó por debajo de 1,3~s en siete de las nueve misiones; los dos valores más altos, 3,90 y 2,97~s, son de misiones en que el agente ya estaba en el punto de origen. Medido con el reloj del portátil, el tiempo de asignación fue de 0,3~ms en las nueve misiones. En total, los agentes hicieron 24 medias vueltas, de entre 160 y 171$^\circ$, en uno a cuatro tiempos cada una.
+La mediana del error de llegada fue de 0,234~m, con valores de 0,143~m a 0,435~m, y la del tiempo total, de 87,6~s, entre 52,3~s y 105,4~s. En cuanto al tiempo de respuesta, su mediana fue de 0,87~s y quedó por debajo de 1,3~s en siete de las nueve misiones; los dos valores más altos, 3,90~s y 2,97~s, son de misiones en que el agente ya estaba en el punto de origen. Medido con el reloj del portátil, el tiempo de asignación fue de 0,3~ms en las nueve misiones. En total, los agentes hicieron 24 medias vueltas, de entre 160 y 171$^\circ$, en uno a cuatro tiempos cada una.
 
-La figura~\ref{fig:campana-vehiculos} descompone el tiempo de cada misión en sus etapas. Ir a recoger al usuario tomó entre 2,2 y 30,6~s, según dónde había terminado la misión anterior, mientras que el guiado en el piso de origen tuvo una mediana de 24,2~s, y el guiado en el piso de destino, de 24,8~s.
+La Figura~\ref{fig:campana-vehiculos} descompone el tiempo de cada misión en sus etapas. Ir a recoger al usuario tomó entre 2,2~s y 30,6~s, según dónde había terminado la misión anterior, mientras que el guiado en el piso de origen tuvo una mediana de 24,2~s, y el guiado en el piso de destino, de 24,8~s.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{imagenes/campana_vehiculos_etapas.png}
   \caption{Duración de cada etapa en las nueve misiones de la campaña con los agentes físicos, con la espera de la confirmación de piso en rayado.}
   \label{fig:campana-vehiculos}
+  \ustafuente
 \end{figure}
 
 \subsection{El relevo entre los dos agentes}
 
-El intervalo del relevo, desde que el primer agente llega a su escalera hasta el primer movimiento del segundo, tuvo una mediana de 1,22~s, cifra que junta dos situaciones. En cinco misiones el segundo agente tuvo que desplazarse hasta su escalera y arrancó en menos de 1,3~s. En las otras cuatro ya estaba en ella, y el intervalo, de 12,9 a 27,5~s, mide sobre todo cuánto tardó el usuario en confirmar.
+El intervalo del relevo, desde que el primer agente llega a su escalera hasta el primer movimiento del segundo, tuvo una mediana de 1,22~s, cifra que junta dos situaciones. En cinco misiones el segundo agente tuvo que desplazarse hasta su escalera y arrancó en menos de 1,3~s. En las otras cuatro ya estaba en ella, y el intervalo, de 12,9~s a 27,5~s, mide sobre todo cuánto tardó el usuario en confirmar.
 
-El tiempo entre la llegada a la escalera del piso de origen y el arranque del guiado en el piso de destino, durante el cual el usuario cambia de piso y confirma en la página, tuvo una mediana de 24,8~s y fue de 18,0 a 29,5~s. La confirmación tomó entre 2,3 y 24,7~s, y el aviso de los 60~s no llegó a mostrarse en ninguna misión.
+El tiempo entre la llegada a la escalera del piso de origen y el arranque del guiado en el piso de destino, durante el cual el usuario cambia de piso y confirma en la página, tuvo una mediana de 24,8~s y fue de 18,0~s a 29,5~s. La confirmación tomó entre 2,3~s y 24,7~s, y el aviso de los 60~s no llegó a mostrarse en ninguna misión.
 
 \subsection{Criterio de conteo e incidencias}
 
-En la tasa de éxito cada misión cuenta una sola vez, con el intento que se completó, mientras que el protocolo cuenta como fallo toda ejecución fallida, por lo que se declaran los intentos que la tasa deja fuera (tabla~\ref{tab:incidencias}). Después de reiniciar las cadenas de navegación, las nueve misiones se ejecutaron sin tocar los agentes.
+En la tasa de éxito cada misión cuenta una sola vez, con el intento que se completó, mientras que el protocolo cuenta como fallo toda ejecución fallida, por lo que se declaran los intentos que la tasa deja fuera (Tabla~\ref{tab:incidencias}). Después de reiniciar las cadenas de navegación, las nueve misiones se ejecutaron sin tocar los agentes.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -155,13 +189,27 @@ En la tasa de éxito cada misión cuenta una sola vez, con el intento que se com
     Pedido al ascensor del piso 4 & Destino equivocado & Los ascensores de los dos pisos aparecían en la página con el mismo nombre & No es una misión del sorteo y no se cuenta \\ \addlinespace
     Misión 10 & Empezó y no terminó & El portátil volvió a apagarse por falta de batería poco después de pedirla & Queda fuera de la tasa \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
+
+La campaña con los agentes físicos tiene diez misiones y no más por dos razones. La
+primera es que con ese tamaño se alcanza lo que el cuarto objetivo pide afirmar: nueve
+misiones sin fallo demuestran una fiabilidad mínima de 0,81 con un 85~\% de confianza
+por la expresión de la norma ASTM F3244-21, y el intervalo de Wilson sobre la misma
+muestra parte del 70,1~\%, de modo que las dos cotas sostienen que la tasa de éxito
+supera el 70~\%. La segunda es de operación: cada misión exige desplegar los dos
+agentes y el coordinador en un edificio en uso, y la autonomía de las baterías limitó
+la duración de cada sesión de campo. Lo que diez misiones no permiten es afirmar cuánto
+supera la tasa ese 70~\%, y por eso se reporta el intervalo completo y no el estimador
+puntual. La evidencia estadística sobre la tasa de éxito la aporta la campaña en
+simulación, con treinta misiones, mientras que esta muestra que el sistema completo se
+lleva a un edificio real.
 
 % ---------------------------------------------------------------------
 \section{Limitaciones de la medición}
 \label{sec:limitaciones}
 
-Dos aspectos de la medición limitan lo que se puede afirmar con la campaña en simulación (tabla~\ref{tab:limitaciones}).
+Dos aspectos de la medición limitan lo que se puede afirmar con la campaña en simulación (Tabla~\ref{tab:limitaciones}).
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -173,4 +221,7 @@ Dos aspectos de la medición limitan lo que se puede afirmar con la campaña en 
     Continuidad del servicio & Es la variable de respuesta principal del cuarto objetivo, y su criterio binario se cumplió en las treinta misiones. El criterio exige que, dentro de la ventana de la misión, el coordinador nunca esté inactivo ni tenga el agente sin asignar, y los dos únicos puntos del código que producen esos valores ocurren antes de que la ventana se abra & El resultado no es evidencia: la continuidad se declaró como un invariante estructural del diseño y se apoyó en el intervalo del relevo, que en las quince misiones entre pisos tuvo una mediana de 0,1~s y un máximo de 0,2~s, uno o dos pasos del reloj de la simulación \\ \addlinespace
     Umbral de celdas libres del mapa & El umbral con que se cargan las celdas libres era 0,25, y las celdas desconocidas, que el formato guarda con una ocupación de 0,196, quedaban por debajo de él: 10\,908 celdas que el modelo no describía, el 14,5~\% del mapa, se leyeron como espacio libre & No cambia el veredicto, puesto que los cuatro fallos fueron de precisión de llegada y el pasillo por el que se navegó es libre. Queda sin verificar que ninguna trayectoria cruzara una de esas celdas. El umbral se corrigió a 0,10 después de la campaña \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
+
+En la campaña con los agentes físicos, la limitación vino de la autonomía. Las baterías de cómputo de los agentes se agotaron en dos sesiones de campo, y en una de ellas la batería de tracción de un agente ya estaba descargada al empezar, lo que acortó las dos sesiones. El día de la campaña, el portátil del coordinador se apagó dos veces por falta de batería: después de la primera hubo que reiniciar la navegación de los dos agentes, y la segunda cortó la décima misión sorteada, que por eso no se ejecutó. El efecto sobre la medición se puede cuantificar: con nueve éxitos en nueve misiones el intervalo de Wilson al 95~\% parte del 70,1~\%, mientras que diez éxitos en diez lo habrían subido al 72,2~\%, de modo que la misión perdida cuesta 2,1 puntos porcentuales en la cota inferior de la tasa de éxito. Lo que no se puede acotar es cuántas misiones más habría admitido la campaña, puesto que su tamaño no lo fijó el protocolo sino la carga de las baterías.

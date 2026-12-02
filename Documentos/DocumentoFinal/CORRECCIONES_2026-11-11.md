@@ -247,3 +247,72 @@ Aplicadas el 13 de noviembre en `main_definitivo.pdf` (65 hojas, sin errores de 
 
 1. **Conclusiones redactadas desde lo que se entregó en cada objetivo.** En lugar de «La arquitectura funcional del sistema colaborativo quedó modelada con…», cada conclusión empieza por lo que se hizo, con el verbo de su objetivo: «Se modeló la arquitectura funcional…», «Se desarrolló una plataforma robótica móvil…», «Se programó una interfaz web (HRI)…» y «Se evaluó el desempeño del sistema…». Lo que se concluye y las cifras no cambian.
 2. **Autoridades académicas.** Se reemplaza la lista por la de la imagen que entregó el usuario, en el mismo orden y formato (cargo en mayúsculas y negrita, nombre debajo): Rector General, Vicerrector Administrativo y Financiero General, Vicerrector Académico General (antes faltaba), Secretario General (antes figuraba Luz Patricia Rocha Caicedo, que es la Secretaria de División), Director de la División de Ingenierías, Secretaria de División y Decano de la Facultad de Ingeniería Electrónica. Después del decano se agrega a Lorena González Garzón como Secretaria de la Facultad de Ingeniería Electrónica.
+
+## 11. Correcciones de los jurados, aplicadas el 2 de diciembre
+
+Las de Jaime Vitola llegaron como tinta roja sobre el PDF del 27 de noviembre
+(`Proyecto_SantiagoHernandez_JonnyMejia_rev.pdf`, 18 páginas marcadas, sin comentarios
+de texto: todo está escrito a mano). Las de Vladimir, sobre el PDF del 11 de noviembre.
+`main_definitivo.pdf` queda en 72 páginas, sin referencias sin resolver.
+
+### Lo que añade contenido
+
+1. **Justificación (p. 16, «Incluir justificación»).** Sección 1.2 nueva, entre el
+   planteamiento y la pregunta problema, con cuatro párrafos: técnico, académico,
+   económico y social. Sale del capítulo 3 del anteproyecto, reescrita sobre lo que de
+   verdad se hizo: no nombra el DonkeyCar y no repite el CONPES, que ya está en el marco
+   legal.
+2. **Metodología de desarrollo (p. 25, con «la metodología del anteproyecto» encerrada).**
+   Sección 3.1 nueva con el enfoque, las seis fases y la tabla 3.1, que relaciona cada
+   fase con su objetivo y su evidencia. Dice además que el paso entre fases no fue lineal
+   y nombra las tres veces que las pruebas devolvieron el trabajo al desarrollo.
+3. **Criterios del protocolo (pp. 47 y 48, «Criterios para el protocolo de pruebas»).**
+   Sección 4.1 nueva con la tabla 4.1: siete criterios en dos columnas, simulación frente
+   a agentes físicos. No duplica el protocolo, que sigue completo en la sección 3.5, sino
+   que lo pone a la vista al leer los resultados.
+4. **Por qué solo diez pruebas (p. 52, con el «10» encerrado).** Párrafo al cierre de
+   4.3.3 con las dos razones: la cota que la ASTM F3244-21 y el intervalo de Wilson
+   sostienen con nueve misiones, y el costo de operación de cada misión. Dice también qué
+   no se puede afirmar con diez.
+5. **Conclusión sobre el edificio Gregorio (p. 28, «Aquí conclusión sobre las dificultades
+   y alternativas»).** Párrafo tras la figura 3.1: de los tres problemas solo el modelo
+   era corregible, y corregirlo no mejoró la medida del avance.
+6. **Discusión sobre el edificio Gregorio (p. 56, «Discutir sobre las dificultades en el
+   Gregorio»).** Párrafo al cierre de «La plataforma y la interfaz».
+7. **Baterías en las limitaciones de la medición (p. 53).** Párrafo tras la tabla 4.7, con
+   el efecto medible: la misión perdida cuesta 2,1 puntos porcentuales en la cota inferior
+   de la tasa de éxito (70,1 % con nueve, 72,2 % con diez).
+
+### Lo que es de forma
+
+8. **Fuente en cada tabla y figura (p. 5 y pp. 27, 30 a 33, «Fuente autores»).**
+   «Fuente: autores.» bajo las 35 tablas y figuras, con el macro `\ustafuente` de la
+   plantilla. La figura 3.6 declara además el modelo de AWS DeepRacer.
+9. **Ecuaciones discutidas en el texto (pp. 23 y 24, «debe hacerse en el texto, explicar»).**
+   Las ecuaciones 2.1 y 2.2 quedan etiquetadas, referenciadas por número y explicadas.
+   Se comprobó que las 35 tablas y figuras ya estaban citadas; las ecuaciones eran las
+   únicas que no.
+10. **Menos negrita (p. 21, «muchas negrillas, acotar»).** Fuera las 36 negritas de la
+    prosa del marco conceptual; solo quedan las de cabecera de tabla.
+11. **Abreviaturas en página propia (p. 10).** Dejan de compartir hoja con el glosario.
+12. **Unidad en los dos números de cada rango.** 30 sitios: `de 25,3 a 25,5 m` pasa a
+    `de 25,3 m a 25,5 m`, y lo mismo en las enumeraciones de dos y de cuatro valores.
+13. **Referencias cruzadas en mayúscula.** Las 21 de `figura` y las 23 de `tabla`, para
+    que coincidan con los rótulos de los pies y con las listas.
+14. **Preliminares fuera del índice (Vladimir, corchete rojo sobre la tabla de
+    contenido).** `\ustaseccion` ya no los añade: el índice arranca en INTRODUCCIÓN.
+15. **Saltos de página.** La plantilla no tenía ninguna protección: se añadieron
+    `\widowpenalty`, `\clubpenalty`, `\displaywidowpenalty`, `\brokenpenalty` y
+    `\raggedbottom`. Después, diez flotantes `[H]` que dejaban hueco al pie pasaron a
+    `[!ht]`. Ninguno se aleja más de dos páginas de su primera cita.
+
+### Encontrado al verificar, no marcado por nadie
+
+16. **La tabla 3.3 se salía de la página y pisaba el número de folio**, 216 pt de
+    desbordamiento, por el `[H]` detrás de la matriz de 36 requisitos. Ya reflota.
+
+### Pendiente
+
+- El documento está en 72 páginas y el director pidió bajarlo a 60. Los candidatos para
+  recortar son la matriz de 36 requisitos (página y media) y la tabla de antecedentes
+  (dos páginas).

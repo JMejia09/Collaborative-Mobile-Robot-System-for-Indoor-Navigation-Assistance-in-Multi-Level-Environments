@@ -237,12 +237,22 @@
   personales y únicamente se vea el anhelo de buscar la verdad científica.
   \clearpage}
 
+% ------------------------------------------------- saltos de página ---
+% Sin estos castigos LaTeX deja líneas sueltas al pie y al principio de la
+% hoja. Con \raggedbottom la página termina donde termina el texto, en vez de
+% estirar los espacios verticales para cuadrar el margen inferior.
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\raggedbottom
+
 % -------------------------------------------- sección de preliminares ---
-% Título de primer nivel SIN numerar y que sí entra en el índice.
+% Título de primer nivel SIN numerar y que NO entra en el índice: la NTC 1486
+% deja los preliminares fuera del contenido, y estos títulos solo se usan ahí.
 \newcommand{\ustaseccion}[1]{%
   \clearpage
   \phantomsection
-  \addcontentsline{toc}{chapter}{#1}%
   {\noindent\bfseries\large\MakeUppercase{#1}\par}
   \vspace{1em}}
 
@@ -298,6 +308,10 @@
 % anula dentro de las listas, que llevan su propio espaciado.
 \makeatletter
 % Referencias en la misma hoja en que termina el capítulo anterior.
+% Fuente de tablas y figuras (NTC 1486). Va bajo el cuerpo de la tabla y bajo el
+% pie de la figura. Sin argumento imprime «autores», como lo pidió el revisor.
+\newcommand{\ustafuente}[1][autores]{%
+  \par\vspace{0.35em}{\footnotesize\setstretch{1.0} Fuente: #1.}\par}
 \newcommand{\ustaseccioncontinua}[1]{\par\addvspace{2.2em}%
   \let\usta@cp\clearpage\let\clearpage\relax\ustaseccion{#1}\let\clearpage\usta@cp}
 % Capítulos sin número que siguen en la misma hoja: trabajos futuros y anexos cortos

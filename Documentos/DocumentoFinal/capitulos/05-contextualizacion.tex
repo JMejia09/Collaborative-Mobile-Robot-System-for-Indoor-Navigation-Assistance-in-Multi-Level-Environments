@@ -25,6 +25,34 @@ control del ascensor. Queda abierta, entonces, la manera de asistir a un usuario
 cambia de piso sin aumentar los requerimientos tecnológicos, y con ello los costos, ni
 modificar el edificio.
 
+\section{Justificación}
+
+En lo técnico, el aporte está en resolver ese cambio de piso sin tocar ninguna de las
+dos cosas que lo encarecen. Repartir el recorrido entre dos agentes, uno por piso, y
+tratar el cambio de nivel como un relevo de información en la escalera deja el problema
+en la coordinación entre agentes, que es programación, y lo saca de la locomoción y del
+edificio. La robótica móvil colaborativa tiene resueltas la exploración, la logística y
+la cobertura distribuida, pero casi siempre en una sola planta, de modo que la
+continuidad del servicio entre pisos queda como el vacío que este trabajo aborda.
+
+En lo académico, el trabajo somete a un problema completo lo que la carrera cubre por
+partes: sensado, estimación de estado, control de locomoción, comunicación entre
+procesos distribuidos e interacción con el usuario. El resultado no se agota en la
+demostración, ya que deja una plataforma documentada, con su código, su protocolo de
+pruebas y el registro de cada misión, sobre la que pueden seguir otros trabajos.
+
+En lo económico, la propuesta se sostiene porque no exige comprar agentes ni modificar
+el edificio: se apoya en dos vehículos que ya existían en la universidad, en software
+abierto y en la red inalámbrica del propio sitio. Esa restricción no es una concesión,
+sino parte del enunciado, puesto que una solución que solo funcione con hardware
+especializado no se puede replicar en otra sede.
+
+En lo social, el sistema atiende la desorientación de quien entra por primera vez a un
+edificio segmentado, justo donde la señalización fija rinde peor, que son los puntos de
+decisión. Un agente que acompaña y que entrega al usuario en la escalera ofrece
+asistencia activa en esos puntos, sin que el usuario tenga que instalar nada ni
+depender de una conexión a internet.
+
 \section{Pregunta problema}
 
 \begin{quote}

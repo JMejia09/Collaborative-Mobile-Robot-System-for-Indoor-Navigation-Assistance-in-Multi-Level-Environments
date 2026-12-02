@@ -11,7 +11,7 @@
 
 Los robots que acompañan a personas en edificios públicos ya se prueban fuera del laboratorio. En un museo de ciencias, un robot autónomo llevó a visitantes ciegos hasta las exhibiciones que elegían, con audio en la ruta, y el teléfono les servía para consultar explicaciones y llamar al personal. Con el museo abierto al público, los participantes lo recorrieron de forma segura e independiente \autocite{kayukawa2023enhancing}. Compartir el espacio con personas obliga además a resolver la seguridad, ya sea con un control de navegación en tres capas \autocite{omer2025multilayer} o, como en este proyecto, con la operación: una persona acompaña a cada agente durante las maniobras y el usuario puede cancelar la misión en cualquier momento. En todos estos sistemas, sin embargo, un mismo robot acompaña al usuario durante todo el recorrido, y ese es el supuesto que este trabajo cambia.
 
-La navegación autónoma en interiores se resuelve con un flujo de mapa, localización y planificación sobre ROS~2: el mapa se construye con SLAM (localización y mapeo simultáneos), el robot se localiza en él con AMCL (localización adaptativa de Monte Carlo) y planifica con Nav2 \autocite{sojan2025autonomous}, aunque la navegación entre pisos sigue planteada como trabajo futuro. Nav2 (\textit{Navigation2}) es el marco de navegación autónoma de ROS~2 y sucede a la pila de navegación de la primera generación \autocite{macenski2020marathon}; la revisión de sus mantenedores \autocite{macenski2023survey} sirvió para elegir los componentes de este trabajo. Con varios robots, el mismo flujo se ha llevado a simulación dentro de un árbol de transformaciones común \autocite{varghese2023multirobot}, mientras que este proyecto separa a cada agente con su propio espacio de nombres. La alternativa es la navegación por aprendizaje, que genera las órdenes de dirección a partir de imágenes \autocite{zain2025obstacle} y que se ha ensayado en un Donkey Car, la plataforma que propuso inicialmente este proyecto \autocite{lopez2024enhancing}. Ese enfoque requiere muchos datos y es poco explicable \autocite{xiao2022motion}, y del edificio no existen datos etiquetados con los cuales entrenar; con planificación clásica, en cambio, cada decisión del agente se puede inspeccionar cuando hay que explicar un fallo.
+La navegación autónoma en interiores se resuelve con un flujo de mapa, localización y planificación sobre ROS~2: el mapa se construye con SLAM (localización y mapeo simultáneos), el robot se localiza en él con AMCL (localización adaptativa de Monte Carlo) y planifica con Nav2 \autocite{sojan2025autonomous}, aunque la navegación entre pisos sigue planteada como trabajo futuro. Nav2 (\textit{Navigation2}) es el marco de navegación autónoma de ROS~2 y sucede a la pila de navegación de la primera generación \autocite{macenski2020marathon}; la revisión de sus mantenedores \autocite{macenski2023survey} sirvió para elegir los componentes de este trabajo. Con varios robots, el mismo flujo se ha llevado a simulación dentro de un árbol de transformaciones común \autocite{varghese2023multirobot}, mientras que este proyecto separa a cada agente con su propio espacio de nombres. La alternativa es la navegación por aprendizaje, que genera las órdenes de dirección a partir de imágenes \autocite{zain2025obstacle} y que se ha ensayado en un Donkey Car, la plataforma que propuso inicialmente este proyecto y que finalmente no se adoptó \autocite{lopez2024enhancing}. Ese enfoque requiere muchos datos y es poco explicable \autocite{xiao2022motion}, y del edificio no existen datos etiquetados con los cuales entrenar; con planificación clásica, en cambio, cada decisión del agente se puede inspeccionar cuando hay que explicar un fallo.
 
 En la coordinación entre varios robots conviven tres enfoques: compartir la información sensorial entre ellos \autocite{nair2024collaborative}, centralizar las decisiones y aprender la asignación de tareas. La centralización va desde un supervisor que autoriza el paso de cada robot a su siguiente etapa \autocite{roszkowska2023multilevel} hasta arquitecturas completas sobre ROS~2 y Gazebo, como la de un proyecto de grado de alcance comparable \autocite{piguave2023multirobot} que después se publicó \autocite{yumbla2025open}. El aprendizaje aparece en marcos modulares sobre ROS que asignan tareas con aprendizaje por refuerzo multiagente \autocite{xu2026modular}. Al llevar estos sistemas a robots reales, las trayectorias difieren de las simuladas \autocite{rudrusamy2022broadcast} y la falla de un agente puede propagarse al resto \autocite{zhang2025kubernetes}. El relevo ya se usa para traspasar objetos: DELIVER divide el entorno en regiones y calcula puntos de relevo en sus fronteras, donde un robot entrega un objeto al siguiente \autocite{srivastava2026deliver}. Allí lo que se traspasa puede esperar indefinidamente; cuando se traspasa el guiado de un usuario, el relevo necesita una confirmación explícita al llegar al otro piso, que aquí tiene un aviso a los 60~s y un plazo máximo de 120~s.
 
@@ -19,7 +19,7 @@ El cambio de piso se ha resuelto haciendo que el robot pase de un piso a otro, s
 
 En la distribución del cómputo, la tendencia es acercarlo al borde de la red \autocite{tahir2025edge}, y delegarlo fuera del robot rinde más en el reconocimiento de objetos que en el mapeo o la navegación \autocite{dordevic2023offloading}. Como este sistema no reconoce objetos, la navegación se ejecuta a bordo de cada agente y solo la coordinación se centraliza en un computador portátil.
 
-Ninguna de esas líneas resuelve la discontinuidad entre pisos sin que algún robot la atraviese. Los trabajos de movilidad entre pisos obtienen la continuidad con hardware o con intervención del ascensor, mientras que este proyecto la obtiene con comunicación entre agentes: el recorrido se reparte entre dos agentes, cada uno dedicado a un piso, y el usuario pasa de uno a otro en la zona de transición. La tabla~\ref{tab:antecedentes} reúne los trabajos citados, lo que propone cada uno y su relación con este proyecto.
+Ninguna de esas líneas resuelve la discontinuidad entre pisos sin que algún robot la atraviese. Los trabajos de movilidad entre pisos obtienen la continuidad con hardware o con intervención del ascensor, mientras que este proyecto la obtiene con comunicación entre agentes: el recorrido se reparte entre dos agentes, cada uno dedicado a un piso, y el usuario pasa de uno a otro en la zona de transición. La Tabla~\ref{tab:antecedentes} reúne los trabajos citados, lo que propone cada uno y su relación con este proyecto.
 
 % Tabla larga: con 21 trabajos no cabe en una hoja y se parte entre dos.
 {\footnotesize\setstretch{1.0}
@@ -31,7 +31,7 @@ Ninguna de esas líneas resuelve la discontinuidad entre pisos sin que algún ro
   \toprule
   \textbf{Trabajo} & \textbf{Qué propone} & \textbf{Relación con este trabajo} \\ \midrule
   \endfirsthead
-  \multicolumn{3}{@{}l}{\textit{Continuación de la tabla~\ref{tab:antecedentes}}} \\ \addlinespace
+  \multicolumn{3}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:antecedentes}}} \\ \addlinespace
   \toprule
   \textbf{Trabajo} & \textbf{Qué propone} & \textbf{Relación con este trabajo} \\ \midrule
   \endhead
@@ -62,20 +62,21 @@ Ninguna de esas líneas resuelve la discontinuidad entre pisos sin que algún ro
     \textcite{gong2026stairway} & Conciencia de piso en la navegación hacia objetos & Cada agente conoce solo el mapa de su piso \\ \addlinespace
     \multicolumn{3}{@{}l}{\textit{Distribución del cómputo}} \\ \addlinespace
     \textcite{tahir2025edge}, \textcite{dordevic2023offloading} & Cómputo en el borde de la red; la mayor ganancia al delegarlo está en el reconocimiento de objetos & Sin reconocimiento de objetos, la navegación va a bordo y solo la coordinación se centraliza en un portátil \\
-\end{longtable}}
+\end{longtable}
+\ustafuente}
 
 \section{Marco conceptual}
 \label{sec:conceptual}
 
-En navegación y percepción, cada agente percibe con un \textbf{LiDAR}, un sensor láser que mide distancias en 360$^\circ$ en un plano, y con una \textbf{unidad de medición inercial} (IMU), que mide la velocidad de giro y la aceleración. Como no tiene codificadores en las ruedas, su \textbf{odometría} sale de comparar barridos sucesivos del láser, y \textbf{AMCL} la corrige contra un mapa conocido. La \textbf{información de avance} de un barrido es la fracción de sus rayos que inciden sobre superficies orientadas hacia la dirección de marcha, los únicos que cambian de longitud cuando el agente avanza. El entorno se representa con un \textbf{mapa de ocupación}, que dice qué celdas están libres, y con \textbf{mapas de costos}, que dan a cada celda un costo de tránsito.
+En navegación y percepción, cada agente percibe con un LiDAR, un sensor láser que mide distancias en 360$^\circ$ en un plano, y con una unidad de medición inercial (IMU), que mide la velocidad de giro y la aceleración. Como no tiene codificadores en las ruedas, su odometría sale de comparar barridos sucesivos del láser, y AMCL la corrige contra un mapa conocido. La información de avance de un barrido es la fracción de sus rayos que inciden sobre superficies orientadas hacia la dirección de marcha, los únicos que cambian de longitud cuando el agente avanza. El entorno se representa con un mapa de ocupación, que dice qué celdas están libres, y con mapas de costos, que dan a cada celda un costo de tránsito.
 
-En control y locomoción, el agente sigue un \textbf{modelo cinemático tipo automóvil}, o de \textbf{dirección Ackermann}: tiene un radio de giro mínimo, no gira sobre su propio eje y para invertir el rumbo en un pasillo angosto hace una \textbf{media vuelta en varios tiempos}. Las órdenes llegan al motor y al servomotor como señales de \textbf{modulación por ancho de pulso}, y la tracción tiene una \textbf{banda muerta}: por debajo de 0,40~m/s el motor no mueve al agente.
+En control y locomoción, el agente sigue un modelo cinemático tipo automóvil, o de dirección Ackermann: tiene un radio de giro mínimo, no gira sobre su propio eje y para invertir el rumbo en un pasillo angosto hace una media vuelta en varios tiempos. Las órdenes llegan al motor y al servomotor como señales de modulación por ancho de pulso, y la tracción tiene una banda muerta: por debajo de 0,40~m/s el motor no mueve al agente.
 
-En comunicación, \textbf{ROS~2} organiza el software en \textbf{nodos} que se comunican por \textbf{tópicos}, \textbf{servicios} y \textbf{acciones}; una acción representa una tarea larga, con meta, retroalimentación y resultado, y se puede cancelar. Por debajo usa \textbf{DDS} (\textit{Data Distribution Service}), un protocolo de transporte en el que los participantes se encuentran por \textbf{descubrimiento}. Quién habla con quién lo deciden el \textbf{dominio}, la \textbf{partición} y el \textbf{espacio de nombres}, un prefijo como \texttt{/robot1} que indica a qué agente pertenece cada tópico. El puente \textit{rosbridge} traduce entre ROS~2 y mensajes en JSON, un formato de texto para intercambiar datos, que viajan sobre WebSocket, y un \textbf{contenedor} permite tener dos versiones de ROS~2 en un mismo computador.
+En comunicación, ROS~2 organiza el software en nodos que se comunican por tópicos, servicios y acciones; una acción representa una tarea larga, con meta, retroalimentación y resultado, y se puede cancelar. Por debajo usa DDS (\textit{Data Distribution Service}), un protocolo de transporte en el que los participantes se encuentran por descubrimiento. Quién habla con quién lo deciden el dominio, la partición y el espacio de nombres, un prefijo como \texttt{/robot1} que indica a qué agente pertenece cada tópico. El puente \textit{rosbridge} traduce entre ROS~2 y mensajes en JSON, un formato de texto para intercambiar datos, que viajan sobre WebSocket, y un contenedor permite tener dos versiones de ROS~2 en un mismo computador.
 
-En arquitectura, la \textbf{asignación de tareas} reparte las actividades entre los agentes y, cuando una tarea pasa de un piso a otro, toma la forma de un \textbf{relevo} en el \textbf{punto de transferencia}. La \textbf{máquina de estados de misión} describe en qué punto va cada misión, el \textbf{planificador puro} calcula sus tramos sin depender del middleware, y el \textbf{registro de misión} es el documento estructurado que se compone de la grabación de cada ejecución. La \textbf{HRI} toma aquí la forma de una interfaz web con \textbf{retroalimentación literal}: muestra tal cual el texto que redacta el coordinador.
+En arquitectura, la asignación de tareas reparte las actividades entre los agentes y, cuando una tarea pasa de un piso a otro, toma la forma de un relevo en el punto de transferencia. La máquina de estados de misión describe en qué punto va cada misión, el planificador puro calcula sus tramos sin depender del middleware, y el registro de misión es el documento estructurado que se compone de la grabación de cada ejecución. La HRI toma aquí la forma de una interfaz web con retroalimentación literal: muestra tal cual el texto que redacta el coordinador.
 
-En evaluación, las métricas del anteproyecto son el \textbf{tiempo de respuesta}, el \textbf{tiempo de asignación}, la \textbf{tasa de éxito} y la \textbf{continuidad de servicio}. Un \textbf{invariante estructural} es una propiedad que se cumple siempre por el diseño y que, por lo mismo, no es un resultado experimental.
+En evaluación, las métricas del anteproyecto son el tiempo de respuesta, el tiempo de asignación, la tasa de éxito y la continuidad de servicio. Un invariante estructural es una propiedad que se cumple siempre por el diseño y que, por lo mismo, no es un resultado experimental.
 
 \section{Marco teórico}
 \label{sec:teorico}
@@ -96,9 +97,14 @@ Un vehículo con dirección Ackermann no puede desplazarse de lado ni girar sobr
 
 El controlador convierte la trayectoria en órdenes de velocidad. El algoritmo Pure Pursuit elige un punto a una distancia de anticipación $\ell$ del agente y calcula el arco que lleva hasta él; llamando $y$ a la distancia lateral del punto, la curvatura ordenada es
 \begin{equation}
+  \label{eq:curvatura}
   \kappa = \frac{2\,y}{\ell^{2}} .
 \end{equation}
-La versión Regulated Pure Pursuit \autocite{macenski2023rpp}, que usa este trabajo, añade una regulación de velocidad y la marcha atrás. Cerca de la meta tiene un límite: cuando una cúspide queda muy cerca, una protección del controlador anula la curvatura y el agente maniobra decenas de veces en el mismo punto, razón por la cual la media vuelta se resolvió con una maniobra propia.
+La ecuación~\ref{eq:curvatura} hace que la corrección sea proporcional a la desviación
+lateral del punto y que disminuya con el cuadrado de la anticipación: con una
+anticipación grande el agente corrige poco y recorta las curvas, y con una pequeña
+corrige fuerte y oscila, de modo que $\ell$ es el parámetro con el que se ajusta ese
+compromiso. La versión Regulated Pure Pursuit \autocite{macenski2023rpp}, que usa este trabajo, añade una regulación de velocidad y la marcha atrás. Cerca de la meta tiene un límite: cuando una cúspide queda muy cerca, una protección del controlador anula la curvatura y el agente maniobra decenas de veces en el mismo punto, razón por la cual la media vuelta se resolvió con una maniobra propia.
 
 \subsection{Localización, odometría y observabilidad}
 
@@ -114,9 +120,15 @@ La campaña se ejecutó en Gazebo~11 con ROS~2 Humble \autocite{koenig2004gazebo
 
 La tasa de éxito es una proporción estimada sobre una muestra pequeña, para la que el intervalo de la aproximación normal no es fiable \autocite{brown2001interval}. Por esa razón se usa el de \textcite{wilson1927probable}: con $n$ misiones, proporción observada $\hat{p}$ y cuantil $z$ ($z = 1{,}96$ para el 95~\%), los límites del intervalo son
 \begin{equation}
+  \label{eq:wilson}
   p_{\mathrm{inf}},\; p_{\mathrm{sup}} \;=\; \frac{\hat{p} + \dfrac{z^{2}}{2n} \,\mp\, z\sqrt{\dfrac{\hat{p}\,(1-\hat{p})}{n} + \dfrac{z^{2}}{4n^{2}}}}{1 + \dfrac{z^{2}}{n}} .
 \end{equation}
-La norma ASTM F3244-21 \autocite{astm2021f3244} establece un método de prueba para la navegación de robots con repeticiones entre marcas fijas: si las $n$ repeticiones salen bien, la fiabilidad mínima que se demuestra con confianza $C$ es $R = (1-C)^{1/n}$, que con $n = 9$ y $C = 0{,}85$ da $R \approx 0{,}81$.
+La ecuación~\ref{eq:wilson} corrige los dos defectos que tiene el intervalo normal con
+muestras pequeñas: el término $z^{2}/2n$ desplaza el centro hacia 0,5, de modo que el
+intervalo no queda centrado en $\hat{p}$, y el denominador lo ensancha, con lo que
+sigue estando definido cuando $\hat{p}$ vale 0 o 1. Ese último caso se presenta en la
+campaña con los agentes físicos de este trabajo, donde las nueve misiones ejecutadas
+se completaron. La norma ASTM F3244-21 \autocite{astm2021f3244} establece un método de prueba para la navegación de robots con repeticiones entre marcas fijas: si las $n$ repeticiones salen bien, la fiabilidad mínima que se demuestra con confianza $C$ es $R = (1-C)^{1/n}$, que con $n = 9$ y $C = 0{,}85$ da $R \approx 0{,}81$.
 
 \section{Marco legal}
 \label{sec:legal}

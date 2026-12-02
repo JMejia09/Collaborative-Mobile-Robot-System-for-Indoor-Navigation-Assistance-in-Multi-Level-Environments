@@ -7,7 +7,49 @@
 \chapter{Desarrollo}
 \label{cap:desarrollo}
 
-Cada objetivo específico se cumplió con actividades de las fases que fijó la metodología del anteproyecto: el levantamiento de requisitos y el diseño conceptual responden al primero; el desarrollo progresivo, al segundo y al tercero; la integración, a los tres; y la validación, al cuarto. El registro de cada semana, el código, la matriz de requisitos con la prueba de cada uno, el protocolo experimental y el registro de cada misión están en el repositorio y en el sitio del proyecto (anexo B).
+Este capítulo recoge el desarrollo de los cuatro objetivos específicos. El registro de
+cada semana, el código, la matriz de requisitos con la prueba de cada uno, el protocolo
+experimental y el registro de cada misión están en el repositorio y en el sitio del
+proyecto (anexo B).
+
+% =====================================================================
+\section{Metodología de desarrollo}
+\label{sec:metodologia}
+
+El proyecto se ejecutó bajo un enfoque de investigación aplicada y desarrollo
+tecnológico, organizado en las seis fases que fijó el anteproyecto. La primera, la
+formulación y la validación de la propuesta, cerró con su sustentación ante la facultad.
+Las otras cinco son las que recoge este documento: el levantamiento de requisitos
+tradujo los objetivos y el alcance en una matriz verificable; el diseño conceptual fijó
+los módulos del sistema y la forma en que se comunican; el desarrollo progresivo
+implementó cada módulo y lo evaluó por separado; la integración los puso a funcionar
+juntos y añadió las pruebas de verificación en condiciones controladas; y la validación
+ejecutó las dos campañas de medición y analizó sus resultados frente a criterios
+fijados antes de ejecutarlas.
+
+El paso de una fase a la siguiente no fue estrictamente lineal. Las pruebas devolvieron
+el trabajo al desarrollo en tres ocasiones: al encontrar que la tarjeta de a bordo no
+soportaba la coordinación de los dos agentes, al medir que la odometría del láser no
+registraba el avance en pasillos uniformes y al ver en uso que la interfaz necesitaba la
+confirmación del cambio de piso y la cancelación, que no estaban en el anteproyecto. La
+Tabla~\ref{tab:fases} relaciona cada fase con el objetivo al que responde y con la
+evidencia que dejó.
+
+\begin{table}[!ht]
+  \centering\footnotesize\setstretch{1.0}
+  \caption{Fases de la metodología, objetivo al que responde cada una y evidencia que dejó.}
+  \label{tab:fases}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+    \toprule
+    \textbf{Fase} & \textbf{Objetivo} & \textbf{Evidencia} \\ \midrule
+    Levantamiento de requisitos & Primero & Matriz de treinta y seis requisitos, cada uno con su fuente y con la prueba que lo declara cumplido (Tabla~\ref{tab:requisitos}) \\ \addlinespace
+    Diseño conceptual & Primero & Arquitectura funcional, estrategia de asignación y esquema de comunicación entre agentes \\ \addlinespace
+    Desarrollo progresivo & Segundo y tercero & Plataforma de los dos agentes e interfaz web, con el código en el repositorio \\ \addlinespace
+    Integración y pruebas & Primero a tercero & Pruebas de verificación de la navegación, de la comunicación y de la interfaz, en condiciones controladas \\ \addlinespace
+    Validación y análisis & Cuarto & Las dos campañas de medición, con el protocolo escrito de antemano y el registro de cada misión \\ \bottomrule
+  \end{tabular}
+  \ustafuente
+\end{table}
 
 % =====================================================================
 \section{Primer objetivo específico: arquitectura funcional}
@@ -17,11 +59,11 @@ Modelar la arquitectura funcional exigía definir los requerimientos, los escena
 
 \subsection{Requerimientos del sistema}
 
-Los requerimientos se identificaron a partir de los objetivos específicos y del alcance del anteproyecto, que no los enumeraba, y se formalizaron en una matriz de treinta y seis requisitos, cada uno con su fuente y con la prueba que lo declara cumplido o no (tabla~\ref{tab:requisitos}). Veintinueve describen funciones del sistema y siete son restricciones del alcance, como operar en interiores y en condiciones controladas. Al primer objetivo le corresponden diez, sobre arquitectura, coordinación y relevo; al segundo, seis, sobre la plataforma; al tercero, seis, sobre la interfaz; y al cuarto, siete, sobre las métricas, el registro de cada misión y las dos campañas. La confirmación de cambio de piso y la cancelación no estaban en el anteproyecto y se añadieron al ver el sistema en uso.
+Los requerimientos se identificaron a partir de los objetivos específicos y del alcance del anteproyecto, que no los enumeraba, y se formalizaron en una matriz de treinta y seis requisitos, cada uno con su fuente y con la prueba que lo declara cumplido o no (Tabla~\ref{tab:requisitos}). Veintinueve describen funciones del sistema y siete son restricciones del alcance, como operar en interiores y en condiciones controladas. Al primer objetivo le corresponden diez, sobre arquitectura, coordinación y relevo; al segundo, seis, sobre la plataforma; al tercero, seis, sobre la interfaz; y al cuarto, siete, sobre las métricas, el registro de cada misión y las dos campañas. La confirmación de cambio de piso y la cancelación no estaban en el anteproyecto y se añadieron al ver el sistema en uso.
 
 Del alcance salieron las restricciones que condicionan el diseño: el edificio no se interviene y ningún agente cambia de piso. El punto de transferencia es, por lo tanto, la escalera, y el chasis puede conservar la dirección tipo automóvil, ya que ningún agente tiene que entrar a un ascensor ni subir escalones.
 
-\begin{table}[H]
+\begin{table}[!ht]
   \centering\footnotesize\setstretch{1.0}
   \caption{Matriz de los treinta y seis requisitos del sistema, por objetivo específico, con la prueba que verifica cada uno.}
   \label{tab:requisitos}
@@ -70,14 +112,15 @@ Del alcance salieron las restricciones que condicionan el diseño: el edificio n
     35 & Simulación a tiempo real & Factor de tiempo real de 0,99 o más \\
     36 & Operación en un entorno conocido y mapeado & El mapa es un insumo de la misión \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 \subsection{Escenarios de operación con múltiples pisos}
 \label{sec:entornos}
 
-Los escenarios se definieron en dos edificios de la sede principal de la Universidad Santo Tomás, Gregorio y Catalayud, con dos pisos en cada uno (tabla~\ref{tab:entornos}). Los pisos 2 y 3 del edificio Gregorio fueron el entorno de la simulación y de la primera prueba de navegación con un agente físico, y los pisos 3 y 4 del edificio Catalayud, el de las pruebas de verificación y la campaña con los agentes físicos.
+Los escenarios se definieron en dos edificios de la sede principal de la Universidad Santo Tomás, Gregorio y Catalayud, con dos pisos en cada uno (Tabla~\ref{tab:entornos}). Los pisos 2 y 3 del edificio Gregorio fueron el entorno de la simulación y de la primera prueba de navegación con un agente físico, y los pisos 3 y 4 del edificio Catalayud, el de las pruebas de verificación y la campaña con los agentes físicos.
 
-\begin{table}[H]
+\begin{table}[!ht]
   \centering\footnotesize\setstretch{1.0}
   \caption{Pisos en los que se probó el sistema, con su uso, su planta y sus puntos de interés.}
   \label{tab:entornos}
@@ -86,14 +129,15 @@ Los escenarios se definieron en dos edificios de la sede principal de la Univers
     \textbf{Piso} & \textbf{Uso} & \textbf{Planta} & \textbf{Puntos de interés} \\ \midrule
     Gregorio, piso 2 & Simulación; campaña de treinta misiones & Pasillo con un hall en un extremo; 41,0~m de extensión en su mapa & 15: doce salones ETM, almacén ETM, «Representación» y escalera \\ \addlinespace
     Gregorio, piso 3 & Simulación; campaña de treinta misiones; prueba de navegación con un agente físico & Pasillo con un hall al oeste; 46,9~m de extensión en su mapa & 16: dos laboratorios de sistemas, once aulas, sala de docentes, rama IEEE y escalera \\ \addlinespace
-    Catalayud, piso 3 & Pruebas de verificación y campaña con los agentes físicos; comprobación en simulación & Pasillo de norte a sur, de 25,3 a 25,5~m de largo y de 2,35 a 2,45~m de ancho & 5: salones 301, 302 y 303, ascensor y escalera, a 22,1~m del extremo norte \\ \addlinespace
-    Catalayud, piso 4 & Los mismos que el piso 3 & Pasillo de norte a sur, de 25,5 a 25,6~m de largo y de 2,35 a 2,61~m de ancho & 5: salones 401, 402 y 403, ascensor y escalera, a 24,4~m del extremo norte \\ \bottomrule
+    Catalayud, piso 3 & Pruebas de verificación y campaña con los agentes físicos; comprobación en simulación & Pasillo de norte a sur, de 25,3~m a 25,5~m de largo y de 2,35~m a 2,45~m de ancho & 5: salones 301, 302 y 303, ascensor y escalera, a 22,1~m del extremo norte \\ \addlinespace
+    Catalayud, piso 4 & Los mismos que el piso 3 & Pasillo de norte a sur, de 25,5~m a 25,6~m de largo y de 2,35~m a 2,61~m de ancho & 5: salones 401, 402 y 403, ascensor y escalera, a 24,4~m del extremo norte \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
-Cada piso del edificio Gregorio es un mundo de Gazebo con su mapa de navegación y sus puntos de interés en el catálogo, y en los dos la escalera queda en un hall al extremo del pasillo (figura~\ref{fig:mapas-gregorio}). El anexo A, en su video 2, muestra al agente teleoperado en el modelo del piso 2 de ese edificio.
+Cada piso del edificio Gregorio es un mundo de Gazebo con su mapa de navegación y sus puntos de interés en el catálogo, y en los dos la escalera queda en un hall al extremo del pasillo (Figura~\ref{fig:mapas-gregorio}). El anexo A, en su video 2, muestra al agente teleoperado en el modelo del piso 2 de ese edificio.
 
-La prueba de navegación con un agente físico, en el hall del extremo oeste del piso 3 de Gregorio, no se superó: las dos llegadas medidas quedaron a 1,43 y 1,26~m del destino. El agente aún no tenía la unidad inercial, y la navegación no estaba ajustada para el agente físico, pues en esa misma sesión hubo que corregir una odometría invertida y subir el margen de llegada de Nav2 de 0,25 a 1,0~m. Además, el mapa cargado no correspondía al entorno real, dado que el mundo simulado del que salía daba el hall 0,84~m más ancho de lo que es, 4,24~m frente a 3,40~m, un 25~\% de error.
+La prueba de navegación con un agente físico, en el hall del extremo oeste del piso 3 de Gregorio, no se superó: las dos llegadas medidas quedaron a 1,43~m y 1,26~m del destino. El agente aún no tenía la unidad inercial, y la navegación no estaba ajustada para el agente físico, pues en esa misma sesión hubo que corregir una odometría invertida y subir el margen de llegada de Nav2 de 0,25~m a 1,0~m. Además, el mapa cargado no correspondía al entorno real, dado que el mundo simulado del que salía daba el hall 0,84~m más ancho de lo que es, 4,24~m frente a 3,40~m, un 25~\% de error.
 
 Con el mapa sin corregir, la localización terminó a 1,17~m de lado de la posición medida con flexómetro. Al corregirlo, ese error bajó a 0,15~m, aunque a lo largo del hall la separación llegó a 2,62~m, con la odometría del láser registrando el 73~\% del avance. La campaña en simulación no depende de esa diferencia, ya que en ella el mundo y el mapa salen del mismo modelo. Con los agentes físicos se cambió de edificio, dado que en Gregorio el tránsito de personas dificultaba las pruebas, el modelo no correspondía a la planta real y, en sus pasillos rectos y uniformes, la odometría del láser no registraba el avance.
 
@@ -102,52 +146,67 @@ Con el mapa sin corregir, la localización terminó a 1,17~m de lado de la posic
   \includegraphics[width=0.72\textwidth]{imagenes/mapas_gregorio.png}
   \caption{Mapas de navegación de los pisos 2 (arriba) y 3 (abajo) del edificio Gregorio, calculados del modelo simulado, con el hall del piso 3 ya corregido.}
   \label{fig:mapas-gregorio}
+  \ustafuente
 \end{figure}
 
-El edificio Catalayud se eligió con un criterio que salió de esa medida: como el agente estima su avance comparando barridos sucesivos del láser, necesita estructura no uniforme dentro del alcance del sensor durante todo el recorrido. Sus pisos 3 y 4 la tienen, ya que entre las hornacinas de los salones, los casilleros, la papelera, el ascensor y la escalera suman ocho cambios de perfil en 25~m, uno cada tres metros. Cada piso es un pasillo recto, con los tres salones al este, en hornacinas de 0,99 y 1,01~m de fondo, y el ascensor y la escalera al oeste (figura~\ref{fig:mapas-catalayud}).
+El balance del edificio Gregorio es el que cerró su uso con los agentes físicos. De los
+tres problemas que dejó la prueba, el único corregible era el modelo, y corregirlo bajó
+el error lateral de la localización de 1,17~m a 0,15~m, pero no mejoró la medida del
+avance, que a lo largo del hall siguió en el 73~\%. Las otras dos salidas no estaban
+disponibles: la plataforma no tiene codificadores en las ruedas, de modo que el avance
+no se puede medir sin el láser, y el tránsito de personas por un pasillo en uso no se
+puede controlar durante una prueba. Quedaba cambiar de entorno, que es lo que se hizo,
+y el simulado se conservó para la campaña, donde el mundo y el mapa salen del mismo
+modelo y esa diferencia no interviene.
+
+El edificio Catalayud se eligió con un criterio que salió de esa medida: como el agente estima su avance comparando barridos sucesivos del láser, necesita estructura no uniforme dentro del alcance del sensor durante todo el recorrido. Sus pisos 3 y 4 la tienen, ya que entre las hornacinas de los salones, los casilleros, la papelera, el ascensor y la escalera suman ocho cambios de perfil en 25~m, uno cada tres metros. Cada piso es un pasillo recto, con los tres salones al este, en hornacinas de 0,99~m y 1,01~m de fondo, y el ascensor y la escalera al oeste (Figura~\ref{fig:mapas-catalayud}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.76\textwidth]{imagenes/mapas_catalayud.png}
   \caption{Mapas de navegación de los pisos 3 (arriba) y 4 (abajo) del edificio Catalayud, derivados del levantamiento con flexómetro, con el extremo norte a la izquierda.}
   \label{fig:mapas-catalayud}
+  \ustafuente
 \end{figure}
 
 El mapeo con SLAM en los propios agentes no entregó un mapa utilizable en ningún pasillo, por la misma falta de información de avance. Los pisos 3 y 4 del edificio Catalayud se levantaron entonces con flexómetro, y de ese levantamiento se derivaron el mundo simulado, el mapa de navegación y el catálogo de destinos, de manera que simulación y edificio coinciden al salir de la misma fuente. La herramienta que genera las plantas suma las dos paredes de cada pasillo y avisa si no cierran dentro del 2~\%; las plantas cierran al 0,62~\% en el piso 3 y al 0,32~\% en el piso 4.
 
 \subsection{Arquitectura general y módulos}
 
-La arquitectura consta de una interfaz web por la que entra la solicitud, un coordinador que la reparte y dos agentes, uno por piso, con su pila de navegación (figura~\ref{fig:arquitectura}). Ningún agente atraviesa la zona de transición: la cruza el usuario, y lo que se traspasa entre agentes en la escalera es la responsabilidad de guiarlo.
+La arquitectura consta de una interfaz web por la que entra la solicitud, un coordinador que la reparte y dos agentes, uno por piso, con su pila de navegación (Figura~\ref{fig:arquitectura}). Ningún agente atraviesa la zona de transición: la cruza el usuario, y lo que se traspasa entre agentes en la escalera es la responsabilidad de guiarlo.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.9\textwidth]{imagenes/arquitectura_simulacion.png}
   \caption{Arquitectura del sistema en simulación.}
   \label{fig:arquitectura}
+  \ustafuente
 \end{figure}
 
-Sus módulos son percepción, localización, planificación, control, locomoción, comunicación, coordinación e interfaz. Los cinco primeros se ejecutan en cada agente, la coordinación y la interfaz se sirven desde el portátil, y la comunicación los enlaza. La figura~\ref{fig:nodos} muestra los nodos principales en la campaña con los agentes físicos y lo que circula entre ellos, con los componentes del fabricante en borde discontinuo, y el anexo C enlaza el grafo completo, obtenido en simulación.
+Sus módulos son percepción, localización, planificación, control, locomoción, comunicación, coordinación e interfaz. Los cinco primeros se ejecutan en cada agente, la coordinación y la interfaz se sirven desde el portátil, y la comunicación los enlaza. La Figura~\ref{fig:nodos} muestra los nodos principales en la campaña con los agentes físicos y lo que circula entre ellos, con los componentes del fabricante en borde discontinuo, y el anexo C enlaza el grafo completo, obtenido en simulación.
 
 El funcionamiento se definió como un escenario de relevo en siete pasos. El usuario hace la solicitud, el coordinador asigna el agente y el agente del piso de origen recoge al usuario y lo guía hasta la escalera, donde lo entrega. El coordinador notifica entonces al agente del otro piso, que va a su punto de transferencia, el sistema espera a que el usuario confirme que cambió de piso y el guiado se reanuda en el piso de destino.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\textwidth]{imagenes/nodos_sistema.png}
   \caption{Nodos principales de ROS~2 en la campaña con los agentes físicos.}
   \label{fig:nodos}
+  \ustafuente
 \end{figure}
 
 \subsection{Estrategia de asignación de tareas}
 \label{sec:planificador}
 \label{sec:asignacion}
 
-Cada piso tiene un agente asignado, esa correspondencia es un dato de configuración, y el coordinador elige el agente al aceptar la solicitud, según el piso del origen y del destino (anexo A, video 5). El relevo es el aporte declarado del proyecto, de modo que su planificación se escribió como una función pura, sin dependencia de ROS~2 ni estado propio (figura~\ref{fig:planificador}). Entran el catálogo de puntos y un par origen-destino, y salen los tramos que hay que ejecutar o un error con su motivo, antes de que ningún agente se mueva. Si el origen y el destino están en el mismo piso, la misión tiene dos tramos del mismo agente: ir a recoger al usuario y llevarlo al destino. Si están en pisos distintos, tiene cuatro: los dos anteriores, terminando en el punto de transferencia del piso de origen; el desplazamiento del segundo agente a su punto de transferencia; y el guiado final.
+Cada piso tiene un agente asignado, esa correspondencia es un dato de configuración, y el coordinador elige el agente al aceptar la solicitud, según el piso del origen y del destino (anexo A, video 5). El relevo es el aporte declarado del proyecto, de modo que su planificación se escribió como una función pura, sin dependencia de ROS~2 ni estado propio (Figura~\ref{fig:planificador}). Entran el catálogo de puntos y un par origen-destino, y salen los tramos que hay que ejecutar o un error con su motivo, antes de que ningún agente se mueva. Si el origen y el destino están en el mismo piso, la misión tiene dos tramos del mismo agente: ir a recoger al usuario y llevarlo al destino. Si están en pisos distintos, tiene cuatro: los dos anteriores, terminando en el punto de transferencia del piso de origen; el desplazamiento del segundo agente a su punto de transferencia; y el guiado final.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.93\textwidth]{imagenes/planificador.png}\hspace*{1.04cm}
   \caption{Función que planifica una misión.}
   \label{fig:planificador}
+  \ustafuente
 \end{figure}
 
 Como función pura, una prueba automática la recorre entera en milisegundos y sin simulador. El catálogo de los pisos 2 y 3 del edificio Gregorio tiene 31 puntos de interés, y cada par ordenado de dos puntos distintos es una solicitud posible: $31 \times 30 = 930$ combinaciones. La prueba planifica las 930 y comprueba en todas que el plan empieza en el origen y termina en el destino, que ningún agente recibe una meta fuera de su piso y que una misión de dos pisos usa los dos agentes y un relevo. Con ella se encontró que, cuando el origen o el destino era el propio punto de transferencia de su piso, el plan mandaba al mismo agente dos veces a la misma pose, un defecto que quedó corregido. El planificador exige además un único punto de transferencia por piso.
@@ -155,13 +214,13 @@ Como función pura, una prueba automática la recorre entera en milisegundos y s
 \subsection{Esquema de comunicación entre agentes}
 \label{sec:contrato}
 
-El esquema se fijó en un contrato de interfaces que define qué habla con qué y en qué formato (tabla~\ref{tab:contrato}), implementado como un paquete propio de mensajes. La comunicación sigue tres reglas:
+El esquema se fijó en un contrato de interfaces que define qué habla con qué y en qué formato (Tabla~\ref{tab:contrato}), implementado como un paquete propio de mensajes. La comunicación sigue tres reglas:
 \begin{itemize}[leftmargin=*]
   \item el coordinador manda a un agente solo mediante la acción de navegación de ROS~2 o la petición de una media vuelta, sin publicar velocidades;
   \item la interfaz habla solo con el coordinador;
   \item el texto que ve el usuario lo redacta el coordinador, y la interfaz lo muestra literal, lo que evita tener dos copias de la misma lógica.
 \end{itemize}
-Cada cambio de etapa (tabla~\ref{tab:etapas-mision}) se publica, y esas publicaciones son las marcas de tiempo con que se calculan las métricas.
+Cada cambio de etapa (Tabla~\ref{tab:etapas-mision}) se publica, y esas publicaciones son las marcas de tiempo con que se calculan las métricas.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -179,6 +238,7 @@ Cada cambio de etapa (tabla~\ref{tab:etapas-mision}) se publica, y esas publicac
     \texttt{/robotN/estado} & tópico propio, 2~Hz & agente $\rightarrow$ coordinador & Piso, pose en el mapa y estado del agente \\
     \texttt{/robotN/odom} & odometría & agente $\rightarrow$ coordinador & Desplazamiento, para marcar el primer movimiento \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 \begin{table}[H]
@@ -198,19 +258,21 @@ Cada cambio de etapa (tabla~\ref{tab:etapas-mision}) se publica, y esas publicac
     Cancelando & El usuario canceló y el agente activo regresa a su punto de transferencia \\
     Inactiva & No hay misión en curso \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 % =====================================================================
 \section{Segundo objetivo específico: plataforma robótica}
 \label{sec:plataforma}
 
-El sistema se cargó en dos agentes de la plataforma AWS DeepRacer (figura~\ref{fig:agentes-fisicos}), cada uno a cargo de un piso del edificio Catalayud, y en ellos se integraron los módulos de locomoción, sensado, procesamiento y comunicación que nombra el objetivo. La tabla~\ref{tab:vehiculo} reúne los componentes del sistema.
+El sistema se cargó en dos agentes de la plataforma AWS DeepRacer (Figura~\ref{fig:agentes-fisicos}), cada uno a cargo de un piso del edificio Catalayud, y en ellos se integraron los módulos de locomoción, sensado, procesamiento y comunicación que nombra el objetivo. La Tabla~\ref{tab:vehiculo} reúne los componentes del sistema.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{imagenes/agentes_fisicos.jpg}
   \caption{Los dos agentes físicos, con el sistema cargado en la plataforma AWS DeepRacer.}
   \label{fig:agentes-fisicos}
+  \ustafuente
 \end{figure}
 
 \begin{table}[H]
@@ -223,7 +285,7 @@ El sistema se cargó en dos agentes de la plataforma AWS DeepRacer (figura~\ref{
     \multicolumn{3}{@{}l}{\textit{Agentes}} \\
     Chasis & 2 & AWS DeepRacer, escala 1:18, dirección Ackermann, motor de tracción con variador y servomotor de dirección \\
     Tarjeta de cómputo & 2 & Tarjeta original, procesador Intel Atom E3930 de dos núcleos, 4~GB de memoria; Ubuntu 24.04 y ROS~2 Jazzy \\
-    Láser & 2 & RPLIDAR A1M8-R5, por USB: 360$^\circ$, 360 muestras por barrido, alcance de 0,15 a 12~m, entre 6,8 y 7~Hz \\
+    Láser & 2 & RPLIDAR A1M8-R5, por USB: 360$^\circ$, 360 muestras por barrido, alcance de 0,15~m a 12~m, entre 6,8~Hz y 7~Hz \\
     Unidad inercial & 2 & Bosch BMI160 integrada en la tarjeta, por I2C: giroscopio y acelerómetro \\
     Cámaras & 2 pares & Estéreo; desactivadas por software: el sistema no las usa y cargaban la tarjeta \\
     Batería de cómputo & 2 & Alimenta la tarjeta \\
@@ -238,12 +300,13 @@ El sistema se cargó en dos agentes de la plataforma AWS DeepRacer (figura~\ref{
     \multicolumn{3}{@{}l}{\textit{Medición}} \\
     Flexómetro & 1 & Levantamiento de las plantas y medida del avance y de la llegada en las pruebas de odometría y de navegación \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 \subsection{Selección de la plataforma y del simulador}
 \label{sec:donkeycar}
 
-El anteproyecto planteó construir los agentes sobre DonkeyCar, una plataforma abierta de vehículos a escala con dirección tipo automóvil \autocite{donkeycar}, con una Raspberry Pi~4, simulación en CoppeliaSim y visión con OpenCV. Para analizarla se instaló su simulador y se empezó un modelo propio del agente para ROS~2 (figura~\ref{fig:etapas-plataforma}, izquierda). Ese simulador no se comunica con ROS~2, de modo que no permite probar el mapeo, la localización ni la comunicación entre agentes, y no existía un modelo para Gazebo con dirección Ackermann que funcionara en ROS~2 Humble.
+El anteproyecto planteó construir los agentes sobre DonkeyCar, una plataforma abierta de vehículos a escala con dirección tipo automóvil \autocite{donkeycar}, con una Raspberry Pi~4, simulación en CoppeliaSim y visión con OpenCV. Para analizarla se instaló su simulador y se empezó un modelo propio del agente para ROS~2 (Figura~\ref{fig:etapas-plataforma}, izquierda). Ese simulador no se comunica con ROS~2, de modo que no permite probar el mapeo, la localización ni la comunicación entre agentes, y no existía un modelo para Gazebo con dirección Ackermann que funcionara en ROS~2 Humble.
 
 Para el simulador se fijaron cuatro criterios: compatibilidad con ROS~2 Humble, vehículos con dirección Ackermann, entornos interiores y soporte para mapeo y navegación. Entre CoppeliaSim, el simulador del curso F1TENTH y Gazebo \autocite{koenig2004gazebo}, se eligió Gazebo por su integración directa con ROS~2 y con su sistema de control de articulaciones.
 
@@ -256,13 +319,14 @@ Como plataforma se adoptó AWS DeepRacer. Es la misma clase de vehículo que el 
   \includegraphics[height=3.2cm]{imagenes/etapa_pasillo_usta.png}
   \caption{Modelo propio del DonkeyCar en el visualizador de ROS~2 (izquierda) y modelo de AWS DeepRacer en ROS~2 Humble, en un mundo vacío (centro) y en el primer modelo del pasillo de la universidad (derecha).}
   \label{fig:etapas-plataforma}
+  \ustafuente[autores, con el modelo de AWS DeepRacer para ROS~2 \autocite{awsdeepracer2021}]
 \end{figure}
 
 \subsection{Locomoción}
 \label{sec:banda-muerta}
 \label{sec:media-vuelta}
 
-En simulación, el software de AWS, escrito para ROS~2 Foxy sobre Ubuntu 20.04, se migró a Humble sobre Ubuntu 22.04 con tres cambios en el sistema de control de articulaciones: la orden que activa los controladores pasó de \texttt{start} a \texttt{active}, y el componente que publica el estado de las articulaciones cambió de nombre y de tipo. En un mundo vacío (figura~\ref{fig:etapas-plataforma}, centro), el modelo funcionó con el láser y la cámara publicando a 62 cuadros por segundo, un factor de tiempo real de 1,00 y los siete controladores activos. El ángulo del volante se calcula con el modelo de bicicleta a partir de la orden de velocidad, con lo que el error de seguimiento de las trayectorias bajó a la mitad.
+En simulación, el software de AWS, escrito para ROS~2 Foxy sobre Ubuntu 20.04, se migró a Humble sobre Ubuntu 22.04 con tres cambios en el sistema de control de articulaciones: la orden que activa los controladores pasó de \texttt{start} a \texttt{active}, y el componente que publica el estado de las articulaciones cambió de nombre y de tipo. En un mundo vacío (Figura~\ref{fig:etapas-plataforma}, centro), el modelo funcionó con el láser y la cámara publicando a 62 cuadros por segundo, un factor de tiempo real de 1,00 y los siete controladores activos. El ángulo del volante se calcula con el modelo de bicicleta a partir de la orden de velocidad, con lo que el error de seguimiento de las trayectorias bajó a la mitad.
 
 En los agentes físicos, cuya marcha se comprobó primero desde su interfaz web (anexo A, video 3), un puente traduce la orden de velocidad al variador y al servomotor. El agente no se mueve con velocidades pedidas por debajo de 0,40~m/s, de modo que se subió a ese valor la velocidad mínima de aproximación del controlador y el agente no tiene régimen de aproximación fina. Además, como la tracción funciona en lazo abierto, el puente tiene una escala por agente, ajustada en campo: 0,85 en el del piso 3 del edificio Catalayud y 0,9 en el del piso 4. Con la escala 1,0, el del piso 4 iba a 1,36~m/s y se pasaba de la meta; con 0,9 va a 0,74~m/s. Con la misma orden el motor retrocedía a 1,7 veces la velocidad de avance, por lo que la marcha atrás lleva una escala de 0,75.
 
@@ -272,7 +336,7 @@ La media vuelta es necesaria, puesto que cada misión empieza donde terminó la 
 \label{sec:odometria-laser}
 \label{sec:imu}
 
-El agente percibe con el láser, y como no tiene codificadores en las ruedas, su única odometría sale de comparar barridos sucesivos. En los pasillos rectos y uniformes del edificio Gregorio, donde cada barrido es casi igual al anterior, registró desde el 1,3~\% del avance real, en simulación, hasta el 73~\%, con un agente físico en el hall del piso 3. En los pisos 3 y 4 del edificio Catalayud, con la misma odometría y sin cambiar un parámetro, el error cayó por debajo del 5~\% (tabla~\ref{tab:odometria}).
+El agente percibe con el láser, y como no tiene codificadores en las ruedas, su única odometría sale de comparar barridos sucesivos. En los pasillos rectos y uniformes del edificio Gregorio, donde cada barrido es casi igual al anterior, registró desde el 1,3~\% del avance real, en simulación, hasta el 73~\%, con un agente físico en el hall del piso 3. En los pisos 3 y 4 del edificio Catalayud, con la misma odometría y sin cambiar un parámetro, el error cayó por debajo del 5~\% (Tabla~\ref{tab:odometria}).
 
 El rumbo requirió la unidad inercial: con el láser solo, y con el agente quieto, derivó hasta 5,9$^\circ$ por minuto, y un giro de 90$^\circ$ hecho a mano se registró como 19,1$^\circ$. La Bosch BMI160 de la tarjeta, que el software del fabricante no usa, midió giros de 90$^\circ$ y 360$^\circ$ con un error de 0,1~\% a 1,3~\%. Se escribió un nodo que la lee y calibra el sesgo del giroscopio al arrancar, y un filtro de Kalman extendido toma de la odometría del láser el avance y de la unidad inercial el giro. En un giro de 90$^\circ$ contra una línea del piso, el filtro midió 90,17$^\circ$ en un agente y 88,38$^\circ$ en el otro, y con el agente quieto su rumbo se movió 0,3$^\circ$ o menos por minuto.
 
@@ -280,11 +344,11 @@ El rumbo requirió la unidad inercial: con el láser solo, y con el agente quiet
 \label{sec:primeros-entornos}
 \label{sec:nav2-ackermann}
 
-La navegación con mapa se adoptó después de evaluar un comportamiento reactivo. Un seguidor de paredes, probado en un tramo simulado del pasillo de la universidad de 7 por 3~m (figura~\ref{fig:etapas-plataforma}, derecha; anexo A, video 1), no se estabilizó con ninguna sintonía, dado que el radio de giro del agente deja muy poco margen en 3~m de ancho. En un pasillo ampliado de 15 por 5~m convergió por tramos, a 0,76~m de la pared frente a un objetivo de 0,5~m. En el modelo del piso 2 del edificio Gregorio, un pasillo de 44,25~m de largo y 5,09~m de ancho, se comprobaron los sensores y se construyó el primer mapa por localización y mapeo simultáneos (SLAM), que resultó de 23,04 por 15,72~m, la mitad del largo y el triple del ancho del pasillo.
+La navegación con mapa se adoptó después de evaluar un comportamiento reactivo. Un seguidor de paredes, probado en un tramo simulado del pasillo de la universidad de 7 por 3~m (Figura~\ref{fig:etapas-plataforma}, derecha; anexo A, video 1), no se estabilizó con ninguna sintonía, dado que el radio de giro del agente deja muy poco margen en 3~m de ancho. En un pasillo ampliado de 15 por 5~m convergió por tramos, a 0,76~m de la pared frente a un objetivo de 0,5~m. En el modelo del piso 2 del edificio Gregorio, un pasillo de 44,25~m de largo y 5,09~m de ancho, se comprobaron los sensores y se construyó el primer mapa por localización y mapeo simultáneos (SLAM), que resultó de 23,04 por 15,72~m, la mitad del largo y el triple del ancho del pasillo.
 
 Cada agente ejecuta su navegación a bordo, sobre Nav2. Su configuración por omisión supone tracción diferencial y propone trayectorias que un vehículo tipo automóvil no puede ejecutar. Por ello la pila se migró a Humble, la planificación global pasó al planificador híbrido A* de Smac con modelo Reeds-Shepp y el seguimiento al controlador Regulated Pure Pursuit, los dos con marcha atrás y con una velocidad deseada de 0,5~m/s. Del árbol de comportamiento se quitó la recuperación que gira sobre el propio eje. La cadena se puso en marcha con los siete pasos de la guía oficial \autocite{nav2setup}, de las transformaciones entre marcos de referencia al planificador y el controlador, y en el laboratorio quedó lista en 4~min 4~s en un agente y en 4~min 22~s en el otro. Los parámetros tienen una variante por distribución, y una prueba automática falla si se separan en algo distinto de las diferencias documentadas.
 
-La banda muerta de tracción llevó a fijar la tolerancia de llegada con los agentes físicos en 0,5~m, mientras la simulación conserva 0,25~m, y la unidad inercial permitió reducir de 1,0 a 0,5~m el margen en el que Nav2 da la meta por alcanzada. La autonomía de las baterías limitó la duración de las sesiones de campo: las de los agentes se agotaron en dos sesiones, y durante la campaña el portátil se apagó dos veces.
+La banda muerta de tracción llevó a fijar la tolerancia de llegada con los agentes físicos en 0,5~m, mientras la simulación conserva 0,25~m, y la unidad inercial permitió reducir de 1,0~m a 0,5~m el margen en el que Nav2 da la meta por alcanzada. La autonomía de las baterías limitó la duración de las sesiones de campo: las de los agentes se agotaron en dos sesiones, y durante la campaña el portátil se apagó dos veces.
 
 \subsection{Comunicación}
 \label{sec:dos-vehiculos}
@@ -292,7 +356,7 @@ La banda muerta de tracción llevó a fijar la tolerancia de llegada con los age
 
 Como los agentes se mueven, el enlace tiene que ser inalámbrico. La red de la universidad quedó descartada, ya que aísla a sus clientes entre sí, no admite reservas de dirección y no se puede diagnosticar ni modificar. Tampoco servía una red móvil, pues el sistema está diseñado para funcionar sin salida a internet. Una red propia sobre Wi-Fi da control completo, direcciones fijas y posibilidad de medir, con el límite de que un enlace compartido no garantiza tiempos de entrega, por lo que el requisito de red fija cotas numéricas y se verifica midiendo.
 
-Un enrutador, en el piso 4 del edificio Catalayud junto al punto de acceso de ese piso, reparte las direcciones de toda la red, y de él salen por cable los dos puntos de acceso: el del piso 4, en el mismo piso, y el del piso 3, con un cable que baja desde el piso 4 (figura~\ref{fig:red-topologia}). Los dos trabajan en modo puente, de manera que toda la instalación forma una sola subred, condición para que cada agente y el portátil se descubran. El enlace entre pisos va por cable, debido a que un repetidor usa la misma antena para enlazar y para sus clientes, con lo que pierde la mitad del caudal. En la banda de 2,4~GHz un barrido del sitio encontró 33 redes ajenas, de manera que se trabaja en la de 5~GHz, y el cambio de banda redujo el percentil 95 del tiempo de ida y vuelta de 20,76 a 11,12~ms. Hay un punto de acceso por piso, en canales que no se solapan, ya que la losa atenúa la señal. El portátil del coordinador y el teléfono del usuario se asocian también al punto de acceso de 5~GHz de su piso, y el enlace de 2,4~GHz del enrutador queda solo como respaldo. Con el portátil asociado a ese respaldo, sus mediciones daban entre 20 y 24~ms de media, con picos de 140~ms, mientras los agentes, sobre 5~GHz, medían por debajo de 2,2~ms contra el mismo enrutador. La tabla~\ref{tab:direcciones-red} da la dirección IP de cada equipo.
+Un enrutador, en el piso 4 del edificio Catalayud junto al punto de acceso de ese piso, reparte las direcciones de toda la red, y de él salen por cable los dos puntos de acceso: el del piso 4, en el mismo piso, y el del piso 3, con un cable que baja desde el piso 4 (Figura~\ref{fig:red-topologia}). Los dos trabajan en modo puente, de manera que toda la instalación forma una sola subred, condición para que cada agente y el portátil se descubran. El enlace entre pisos va por cable, debido a que un repetidor usa la misma antena para enlazar y para sus clientes, con lo que pierde la mitad del caudal. En la banda de 2,4~GHz un barrido del sitio encontró 33 redes ajenas, de manera que se trabaja en la de 5~GHz, y el cambio de banda redujo el percentil 95 del tiempo de ida y vuelta de 20,76~ms a 11,12~ms. Hay un punto de acceso por piso, en canales que no se solapan, ya que la losa atenúa la señal. El portátil del coordinador y el teléfono del usuario se asocian también al punto de acceso de 5~GHz de su piso, y el enlace de 2,4~GHz del enrutador queda solo como respaldo. Con el portátil asociado a ese respaldo, sus mediciones daban entre 20~ms y 24~ms de media, con picos de 140~ms, mientras los agentes, sobre 5~GHz, medían por debajo de 2,2~ms contra el mismo enrutador. La Tabla~\ref{tab:direcciones-red} da la dirección IP de cada equipo.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -309,31 +373,33 @@ Un enrutador, en el piso 4 del edificio Catalayud junto al punto de acceso de es
     Portátil & Wi-Fi al punto de acceso de su piso, en 5~GHz & \texttt{192.168.0.105}, asignada por el enrutador \\ \addlinespace
     Teléfono del usuario & Wi-Fi al punto de acceso de su piso, en 5~GHz & Asignada por el enrutador al conectarse \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 Las fallas de la red no producían ningún mensaje de error y se encontraron al medir. Para trabajar en 5~GHz hubo que habilitar esa banda en los agentes. A sus tarjetas les faltaba la base de datos regulatoria del sistema operativo, que fija los canales en que puede emitir la radio, y sin ella las 31 frecuencias de 5~GHz quedaban en solo escucha: los agentes veían las redes, pero no podían transmitir en ellas. Al intentar conectarse, el agente fallaba sin informar de la causa, y el defecto se encontró al revisar el estado de cada frecuencia y no al contar las que la tarjeta lista. Se instaló esa base en los dos agentes, junto con un servicio que fija el dominio regulatorio en cada arranque, y al reiniciarlos cada tarjeta pasó de ninguno a 13 canales utilizables, entre ellos del 36 al 48 con 23~dBm, mientras el enlace pasó de 802.11n a 802.11ac. La otra falla fue un punto de acceso conectado a la vez por cable y por radio, que hacía que de 100 peticiones enviadas un agente recibiera 147.
 
 En ROS~2 cada proceso se anuncia periódicamente a todos los demás, con lo que ese trabajo crece aproximadamente con el cuadrado del número de participantes. Con un agente su tarjeta trabajaba entre el 52~\% y el 63~\% de capacidad, mientras que al encender el segundo subió al 95~\% y Nav2 no alcanzó a arrancar. El coordinador y el grabador se llevaron por ello al portátil, que quedó como único interlocutor conocido de cada agente; los agentes no se ven entre sí, lo que coincide con el diseño, y el sistema completo volvió a entre el 68~\% y el 74~\% de la tarjeta.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.9\textwidth]{imagenes/red_topologia.png}
   \caption{Montaje físico de la red en los pisos 3 y 4 del edificio Catalayud, con las direcciones IP de los equipos.}
   \label{fig:red-topologia}
+  \ustafuente
 \end{figure}
 
-Las cotas del requisito, una mediana de 100~ms y un percentil 95 de 250~ms sin pérdidas, se fijaron antes de medir a partir del periodo de 0,5~s con que cada agente publica su estado, a 2~Hz. Con una latencia de ida de ese orden, la posición que recibe el coordinador llegaría atrasada una publicación, de modo que el límite es de 1~s de ida y vuelta, y las cotas dejan un margen de 10 veces en la mediana y de 4 en el percentil 95. Esa frecuencia alcanza para el uso que tiene el estado: el coordinador toma de él la posición de cada agente físico para decidir la media vuelta y para verificar la llegada, que comprueba con el agente ya detenido, mientras que el control del movimiento corre a bordo, en la navegación de cada agente. Entre los dos agentes, en la misma sala y sobre 600 mensajes, la mediana fue de 5,99~ms y el percentil 95 de 11,12~ms, sin pérdidas. En el montaje definitivo, con cada agente en el punto de acceso de su piso del edificio Catalayud, la ida y vuelta fue de 2,13 y 1,99~ms contra el enrutador, sin pérdidas ni duplicados, de modo que la red no limita el desempeño del sistema.
+Las cotas del requisito, una mediana de 100~ms y un percentil 95 de 250~ms sin pérdidas, se fijaron antes de medir a partir del periodo de 0,5~s con que cada agente publica su estado, a 2~Hz. Con una latencia de ida de ese orden, la posición que recibe el coordinador llegaría atrasada una publicación, de modo que el límite es de 1~s de ida y vuelta, y las cotas dejan un margen de 10 veces en la mediana y de 4 en el percentil 95. Esa frecuencia alcanza para el uso que tiene el estado: el coordinador toma de él la posición de cada agente físico para decidir la media vuelta y para verificar la llegada, que comprueba con el agente ya detenido, mientras que el control del movimiento corre a bordo, en la navegación de cada agente. Entre los dos agentes, en la misma sala y sobre 600 mensajes, la mediana fue de 5,99~ms y el percentil 95 de 11,12~ms, sin pérdidas. En el montaje definitivo, con cada agente en el punto de acceso de su piso del edificio Catalayud, la ida y vuelta fue de 2,13~ms y 1,99~ms contra el enrutador, sin pérdidas ni duplicados, de modo que la red no limita el desempeño del sistema.
 
 \subsection{Integración de los módulos}
 \label{sec:integracion}
 \label{sec:simulacion}
 \label{sec:sim-a-vehiculos}
 
-Los escenarios de los pisos 2 y 3 del edificio Gregorio se montaron en Gazebo~11 con ROS~2 Humble, cuyo enlace con el simulador aplica a todos los complementos el espacio de nombres del primer modelo cargado, lo que impidió tener dos agentes en un mismo proceso. Con los dos pisos en un mismo mundo, además, el láser simulado, de 10~m de alcance, veía paredes del otro piso en 61 de 1701 posiciones muestreadas. Por esas razones cada piso es un mundo distinto, con su propio proceso de simulación (figura~\ref{fig:sim-procesos}, izquierda), y los dos agentes comparten un dominio de comunicaciones, separados por espacio de nombres. Así integrado, el sistema completó una misión con relevo en 100,1~s. El mapa de navegación se calculó de la geometría del modelo, puesto que otro mapa construido con SLAM cubría el 35,5~\% del largo del pasillo, medía 15,0~m de ancho frente a los 5,3~m del mundo simulado, y el 74~\% de sus celdas ocupadas no tenía ninguna pared detrás.
+Los escenarios de los pisos 2 y 3 del edificio Gregorio se montaron en Gazebo~11 con ROS~2 Humble, cuyo enlace con el simulador aplica a todos los complementos el espacio de nombres del primer modelo cargado, lo que impidió tener dos agentes en un mismo proceso. Con los dos pisos en un mismo mundo, además, el láser simulado, de 10~m de alcance, veía paredes del otro piso en 61 de 1701 posiciones muestreadas. Por esas razones cada piso es un mundo distinto, con su propio proceso de simulación (Figura~\ref{fig:sim-procesos}, izquierda), y los dos agentes comparten un dominio de comunicaciones, separados por espacio de nombres. Así integrado, el sistema completó una misión con relevo en 100,1~s. El mapa de navegación se calculó de la geometría del modelo, puesto que otro mapa construido con SLAM cubría el 35,5~\% del largo del pasillo, medía 15,0~m de ancho frente a los 5,3~m del mundo simulado, y el 74~\% de sus celdas ocupadas no tenía ninguna pared detrás.
 
-Como los mundos simulados de los pisos 3 y 4 del edificio Catalayud salen del mismo levantamiento que sus mapas, el sistema también se comprobó en simulación en esos pisos (figura~\ref{fig:sim-procesos}, derecha), sin el protocolo de la campaña: de trece misiones, diez se completaron, tres se cancelaron a propósito y ninguna falló, con llegadas entre 0,067 y 0,206~m. La simulación sigue sin reproducir la odometría real, la respuesta de la tracción y la red entre pisos.
+Como los mundos simulados de los pisos 3 y 4 del edificio Catalayud salen del mismo levantamiento que sus mapas, el sistema también se comprobó en simulación en esos pisos (Figura~\ref{fig:sim-procesos}, derecha), sin el protocolo de la campaña: de trece misiones, diez se completaron, tres se cancelaron a propósito y ninguna falló, con llegadas entre 0,067~m y 0,206~m. La simulación sigue sin reproducir la odometría real, la respuesta de la tracción y la red entre pisos.
 
-Al llevar el sistema a los agentes físicos se mantuvo su estructura: un coordinador, un agente por piso, el relevo en la escalera y las reglas del contrato. También se mantuvo el código del coordinador, del planificador, de los mensajes y de la página, que compila sin cambios en las dos distribuciones de ROS~2. La integración con los agentes físicos se comprobó con seis pruebas de verificación sucesivas, cada una con un criterio escrito antes de ejecutarla (tabla~\ref{tab:pruebas-verificacion}).
+Al llevar el sistema a los agentes físicos se mantuvo su estructura: un coordinador, un agente por piso, el relevo en la escalera y las reglas del contrato. También se mantuvo el código del coordinador, del planificador, de los mensajes y de la página, que compila sin cambios en las dos distribuciones de ROS~2. La integración con los agentes físicos se comprobó con seis pruebas de verificación sucesivas, cada una con un criterio escrito antes de ejecutarla (Tabla~\ref{tab:pruebas-verificacion}).
 
 \begin{figure}[H]
   \centering
@@ -342,6 +408,7 @@ Al llevar el sistema a los agentes físicos se mantuvo su estructura: un coordin
   \includegraphics[height=4cm]{imagenes/simulacion_catalayud_piso4.png}
   \caption{Misión con relevo en simulación, con un proceso de Gazebo por piso (izquierda), y pisos 3 (centro) y 4 (derecha) del edificio Catalayud en simulación.}
   \label{fig:sim-procesos}
+  \ustafuente
 \end{figure}
 
 \label{sec:pruebas-verificacion}
@@ -359,9 +426,10 @@ Al llevar el sistema a los agentes físicos se mantuvo su estructura: un coordin
     Misión con relevo & Una misión con relevo sobre los dos agentes, con su registro \\
     Campaña con los agentes físicos & Entre 5 y 10 repeticiones del protocolo con su registro \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
-Lo que cambió fue la implementación de los bloques (tabla~\ref{tab:sim-vehiculos} y figura~\ref{fig:arquitectura-vehiculos}).
+Lo que cambió fue la implementación de los bloques (Tabla~\ref{tab:sim-vehiculos} y Figura~\ref{fig:arquitectura-vehiculos}).
 
 % Tabla larga: ocupa casi una hoja y, si no se parte, deja un hueco antes de ella.
 {\footnotesize\setstretch{1.0}
@@ -372,7 +440,7 @@ Lo que cambió fue la implementación de los bloques (tabla~\ref{tab:sim-vehicul
   \toprule
   \textbf{Parte} & \textbf{En simulación} & \textbf{En los agentes físicos} & \textbf{Causa} \\ \midrule
   \endfirsthead
-  \multicolumn{4}{@{}l}{\textit{Continuación de la tabla~\ref{tab:sim-vehiculos}}} \\ \addlinespace
+  \multicolumn{4}{@{}l}{\textit{Continuación de la Tabla~\ref{tab:sim-vehiculos}}} \\ \addlinespace
   \toprule
   \textbf{Parte} & \textbf{En simulación} & \textbf{En los agentes físicos} & \textbf{Causa} \\ \midrule
   \endhead
@@ -390,13 +458,15 @@ Lo que cambió fue la implementación de los bloques (tabla~\ref{tab:sim-vehicul
     Escenario & Pisos 2 y 3 del edificio Gregorio & Pisos 3 y 4 del edificio Catalayud, levantados con flexómetro & Tránsito de personas, mundo simulado mal medido y pasillos uniformes en Gregorio \\ \addlinespace
     Llegada & Tolerancia de 0,25~m & Tolerancia de 0,5~m, verificada con la pose del agente 1,5~s después de que Nav2 da la meta por alcanzada & Banda muerta; el agente sigue rodando cuando Nav2 declara la llegada \\ \addlinespace
     Media vuelta & La planifica Nav2 & Maniobra propia del agente, vigilada con el láser y el mapa & La de Nav2 abortó contra la pared en el piso 4 de Catalayud \\
-\end{longtable}}
+\end{longtable}
+\ustafuente}
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.82\textwidth]{imagenes/arquitectura_vehiculos.png}
   \caption{Arquitectura del sistema en la campaña con los agentes físicos.}
   \label{fig:arquitectura-vehiculos}
+  \ustafuente
 \end{figure}
 
 % =====================================================================
@@ -408,13 +478,13 @@ El objetivo pide una interfaz móvil basada en la selección de localizaciones d
 
 \subsection{Selección de origen y destino}
 
-El usuario elige el origen en una lista y el destino en un catálogo con búsqueda por nombre, donde cada destino muestra su piso y, si queda en el otro piso, la marca «con relevo» (figura~\ref{fig:hri}, izquierda). Los dos ascensores del edificio Catalayud se llamaban igual en la lista, y en una misión se eligió el del piso equivocado, así que los nombres repetidos se muestran con su piso, como «Ascensor (piso 3)». Durante la misión, la página muestra el texto que redacta el coordinador, el agente que está guiando, hacia dónde va y la distancia restante, y una franja de cinco pasos marca el paso actual (figura~\ref{fig:hri}, centro).
+El usuario elige el origen en una lista y el destino en un catálogo con búsqueda por nombre, donde cada destino muestra su piso y, si queda en el otro piso, la marca «con relevo» (Figura~\ref{fig:hri}, izquierda). Los dos ascensores del edificio Catalayud se llamaban igual en la lista, y en una misión se eligió el del piso equivocado, así que los nombres repetidos se muestran con su piso, como «Ascensor (piso 3)». Durante la misión, la página muestra el texto que redacta el coordinador, el agente que está guiando, hacia dónde va y la distancia restante, y una franja de cinco pasos marca el paso actual (Figura~\ref{fig:hri}, centro).
 
 \subsection{Confirmación de cambio de piso}
 
-En una misión entre pisos, el segundo agente llega a su escalera y no puede saber si el usuario ya cambió de piso. Por esa razón, cuando llega a su punto de transferencia, el coordinador pasa a la etapa de espera y la página muestra un botón para confirmar el cambio de piso (figura~\ref{fig:hri}, derecha), con un texto que depende del sentido, como «Suba con calma al piso 4» o «Baje con calma al piso 3». A los 60~s sin confirmación aparece un aviso, y a los 120~s la misión termina como fallida. Los plazos se cuentan desde que llega el agente, y si el usuario confirma antes, la confirmación se retiene y se aplica al llegar.
+En una misión entre pisos, el segundo agente llega a su escalera y no puede saber si el usuario ya cambió de piso. Por esa razón, cuando llega a su punto de transferencia, el coordinador pasa a la etapa de espera y la página muestra un botón para confirmar el cambio de piso (Figura~\ref{fig:hri}, derecha), con un texto que depende del sentido, como «Suba con calma al piso 4» o «Baje con calma al piso 3». A los 60~s sin confirmación aparece un aviso, y a los 120~s la misión termina como fallida. Los plazos se cuentan desde que llega el agente, y si el usuario confirma antes, la confirmación se retiene y se aplica al llegar.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[height=9.2cm]{imagenes/hri_catalogo.png}\hspace{0.8cm}
   \includegraphics[height=9.2cm]{imagenes/hri_seguimiento.png}\hspace{0.8cm}
@@ -424,11 +494,12 @@ En una misión entre pisos, el segundo agente llega a su escalera y no puede sab
   \end{minipage}
   \caption{Interfaz web en el teléfono durante las pruebas con los agentes físicos (anexo A, video 8): catálogo de destinos (izquierda), primer tramo de una misión (centro) y espera de confirmación al bajar y al subir (derecha).}
   \label{fig:hri}
+  \ustafuente
 \end{figure}
 
 \subsection{Cancelación}
 
-La cancelación requirió registrar en el servidor de acción la función que la responde, ya que ROS~2 rechaza por omisión toda cancelación sin esa función. Al cancelar, la misión pasa por la etapa de cancelación, el agente activo regresa al punto de transferencia de su piso y la misión cierra como fallida con un texto que lo dice. Con los agentes físicos se cancelaron seis misiones en los pisos 3 y 4 del edificio Catalayud, al menos una en cada etapa (anexo A, video 8), y en las seis el agente volvió a su escalera, a entre 0,07 y 0,34~m de su punto. La interfaz se verificó contra el coordinador real y en un teléfono conectado a la red de los agentes, donde se operó una misión completa con relevo sin tocar el computador.
+La cancelación requirió registrar en el servidor de acción la función que la responde, ya que ROS~2 rechaza por omisión toda cancelación sin esa función. Al cancelar, la misión pasa por la etapa de cancelación, el agente activo regresa al punto de transferencia de su piso y la misión cierra como fallida con un texto que lo dice. Con los agentes físicos se cancelaron seis misiones en los pisos 3 y 4 del edificio Catalayud, al menos una en cada etapa (anexo A, video 8), y en las seis el agente volvió a su escalera, a entre 0,07~m y 0,34~m de su punto. La interfaz se verificó contra el coordinador real y en un teléfono conectado a la red de los agentes, donde se operó una misión completa con relevo sin tocar el computador.
 
 % =====================================================================
 \section{Cuarto objetivo específico: evaluación experimental}
@@ -438,7 +509,7 @@ La evaluación se hizo con las cuatro métricas que nombra el objetivo: tiempo d
 
 \subsection{Métricas y criterio de éxito}
 
-El protocolo se escribió antes de instrumentar el sistema, porque un protocolo redactado después de ver los datos tiende a acomodarse a lo que salió. Fija las métricas con su definición operativa (tabla~\ref{tab:metricas}), el criterio de éxito, el tamaño de muestra y una lista cerrada de causas de descarte.
+El protocolo se escribió antes de instrumentar el sistema, porque un protocolo redactado después de ver los datos tiende a acomodarse a lo que salió. Fija las métricas con su definición operativa (Tabla~\ref{tab:metricas}), el criterio de éxito, el tamaño de muestra y una lista cerrada de causas de descarte.
 
 \begin{table}[H]
   \centering\footnotesize\setstretch{1.0}
@@ -452,6 +523,7 @@ El protocolo se escribió antes de instrumentar el sistema, porque un protocolo 
     Tasa de éxito & \multicolumn{2}{p{0.72\textwidth}}{Proporción de misiones exitosas sobre las ejecuciones válidas} \\ \addlinespace
     Continuidad entre niveles & El primer agente alcanza su punto de transferencia & Primer movimiento del segundo agente \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
 
 Una misión es exitosa si la pose final del agente, en su odometría, está a 0,25~m o menos del destino declarado en el catálogo (0,5~m en los agentes físicos), si llegó a la etapa completada sin pasar por fallida y, cuando era entre pisos, si hubo un relevo. El éxito se mide contra la odometría del agente, sin tomar por válido el resultado que devuelve Nav2: en las primeras pruebas en simulación, una de tres metas devolvió éxito con el agente a 0,296~m.
@@ -467,22 +539,23 @@ La campaña con los agentes físicos en los pisos 3 y 4 del edificio Catalayud (
 \subsection{Instrumentación y análisis}
 \label{sec:instrumentacion}
 
-Cada misión deja una grabación de datos de ROS (\textit{rosbag}) con los tópicos del coordinador y de los dos agentes. A partir de ella, un programa compone el registro de la misión (figura~\ref{fig:instrumentacion}, abajo), en un formato validado contra un esquema, y otro comprueba la integridad de los registros y calcula las cuatro métricas con sus intervalos de confianza. Con los agentes físicos, la llegada la verifica el coordinador con la pose que publica el agente, 1,5~s después de que Nav2 la da por alcanzada (figura~\ref{fig:instrumentacion}, arriba). En las llegadas medidas en el piso 4 del edificio Catalayud, el agente estaba a entre 0,53 y 0,62~m de la meta en la última orden de avance, y un segundo después, ya quieto, a entre 0,09 y 0,53~m.
+Cada misión deja una grabación de datos de ROS (\textit{rosbag}) con los tópicos del coordinador y de los dos agentes. A partir de ella, un programa compone el registro de la misión (Figura~\ref{fig:instrumentacion}, abajo), en un formato validado contra un esquema, y otro comprueba la integridad de los registros y calcula las cuatro métricas con sus intervalos de confianza. Con los agentes físicos, la llegada la verifica el coordinador con la pose que publica el agente, 1,5~s después de que Nav2 la da por alcanzada (Figura~\ref{fig:instrumentacion}, arriba). En las llegadas medidas en el piso 4 del edificio Catalayud, el agente estaba a entre 0,53~m y 0,62~m de la meta en la última orden de avance, y un segundo después, ya quieto, a entre 0,09~m y 0,53~m.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\textwidth]{imagenes/instrumentacion.png}
   \caption{Instrumentación de una misión: verificación de la llegada con los agentes físicos (arriba) y camino de la grabación hasta las métricas (abajo).}
   \label{fig:instrumentacion}
+  \ustafuente
 \end{figure}
 
 % =====================================================================
 \section{Cumplimiento de los objetivos específicos}
 \label{sec:cumplimiento}
 
-Un objetivo se considera cumplido cuando todos sus requisitos tienen verificada la prueba que los declara cumplidos (tabla~\ref{tab:cumplimiento}). Las siete restricciones del alcance también quedaron verificadas, con lo que la matriz cierra con treinta y seis de treinta y seis.
+Un objetivo se considera cumplido cuando todos sus requisitos tienen verificada la prueba que los declara cumplidos (Tabla~\ref{tab:cumplimiento}). Las siete restricciones del alcance también quedaron verificadas, con lo que la matriz cierra con treinta y seis de treinta y seis.
 
-\begin{table}[H]
+\begin{table}[!ht]
   \centering\footnotesize\setstretch{1.0}
   \caption{Cumplimiento de cada objetivo específico: cómo se cumplió, requisitos verificados y evidencia.}
   \label{tab:cumplimiento}
@@ -494,4 +567,5 @@ Un objetivo se considera cumplido cuando todos sus requisitos tienen verificada 
     3. Interfaz móvil & Página web con selección de origen y destino, confirmación de cambio de piso y cancelación & 6 de 6 & Probada en un teléfono con los agentes físicos (anexo A, video 8) \\ \addlinespace
     4. Evaluación & Cuatro métricas con definición operativa, treinta misiones en simulación y nueve con los agentes físicos & 7 de 7 & Registros de cada misión (anexo B) y campañas (anexo A, videos 6 y 7) \\ \bottomrule
   \end{tabular}
+  \ustafuente
 \end{table}
